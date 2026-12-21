@@ -1,0 +1,4 @@
+module CIdiolectCore {
+    header "../../../crates/idiolect-core/include/idiolect_core.h"
+    export *
+}

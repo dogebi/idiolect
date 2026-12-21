@@ -1,0 +1,106 @@
+# id	set	say	ref	terms
+# set: adapt = 발음 적응용(교정 피드백 들어감) · test = 발음 시험용(피드백 없음) · vocab = 개인 용어 · clean = 말버릇/자가정정
+# say = 화면에 보여줄 문장(이대로 읽기, 평소 말투·속도로) · ref = 정답(깔끔한 최종 텍스트) · terms = 반드시 맞아야 하는 개인 용어(쉼표)
+# 문장/용어는 자유롭게 고쳐도 됨. 단, 이미 녹음한 id의 문장을 바꾸면 그 id는 다시 녹음할 것.
+a01	adapt	오늘 회의는 오후 세 시로 옮길게요	오늘 회의는 오후 세 시로 옮길게요.
+a02	adapt	점심은 회사 앞 국밥집에서 먹자	점심은 회사 앞 국밥집에서 먹자.
+a03	adapt	이 함수는 입력이 비어 있으면 바로 리턴해	이 함수는 입력이 비어 있으면 바로 리턴해.
+a04	adapt	배포 끝나면 슬랙에 한 줄 남겨 줘	배포 끝나면 슬랙에 한 줄 남겨 줘.
+a05	adapt	내일 아침에 일찍 출발해야 하니까 알람 맞춰 놔	내일 아침에 일찍 출발해야 하니까 알람 맞춰 놔.
+a06	adapt	테스트가 두 개 실패했는데 원인은 아직 모르겠어	테스트가 두 개 실패했는데 원인은 아직 모르겠어.
+a07	adapt	주말에 부모님 댁에 다녀올 거야	주말에 부모님 댁에 다녀올 거야.
+a08	adapt	로그를 보면 타임아웃이 계속 나고 있어	로그를 보면 타임아웃이 계속 나고 있어.
+a09	adapt	커피 한 잔 하고 다시 시작하자	커피 한 잔 하고 다시 시작하자.
+a10	adapt	이번 분기 목표는 지연 시간을 절반으로 줄이는 거야	이번 분기 목표는 지연 시간을 절반으로 줄이는 거야.
+a11	adapt	택배가 문 앞에 와 있대	택배가 문 앞에 와 있대.
+a12	adapt	브랜치 이름은 기능 이름이랑 맞춰 주세요	브랜치 이름은 기능 이름이랑 맞춰 주세요.
+a13	adapt	요즘 잠을 너무 못 자서 피곤하다	요즘 잠을 너무 못 자서 피곤하다.
+a14	adapt	메모리 사용량이 갑자기 두 배로 뛰었어	메모리 사용량이 갑자기 두 배로 뛰었어.
+a15	adapt	저녁에 운동 갔다가 연락할게	저녁에 운동 갔다가 연락할게.
+a16	adapt	이 부분은 주석을 조금 더 자세히 달아 줘	이 부분은 주석을 조금 더 자세히 달아 줘.
+a17	adapt	비가 와서 그런지 길이 엄청 막히네	비가 와서 그런지 길이 엄청 막히네.
+a18	adapt	데이터베이스 마이그레이션은 금요일에 하자	데이터베이스 마이그레이션은 금요일에 하자.
+a19	adapt	다음 주 화요일에 치과 예약 있어	다음 주 화요일에 치과 예약 있어.
+a20	adapt	에러 메시지를 그대로 복사해서 보내 줘	에러 메시지를 그대로 복사해서 보내 줘.
+a21	adapt	생각보다 일이 빨리 끝났어	생각보다 일이 빨리 끝났어.
+a22	adapt	캐시를 비우니까 문제가 사라졌어	캐시를 비우니까 문제가 사라졌어.
+a23	adapt	친구 생일 선물 뭐 살지 고민이야	친구 생일 선물 뭐 살지 고민이야.
+a24	adapt	리뷰 코멘트는 오늘 안에 다 반영할게요	리뷰 코멘트는 오늘 안에 다 반영할게요.
+a25	adapt	창문 좀 열어 줄래 너무 덥다	창문 좀 열어 줄래? 너무 덥다.
+a26	adapt	빌드 시간이 십 분에서 삼 분으로 줄었어	빌드 시간이 십 분에서 삼 분으로 줄었어.
+a27	adapt	이따가 장 보러 같이 갈래	이따가 장 보러 같이 갈래?
+a28	adapt	서버 재시작하고 나서 다시 확인해 볼게	서버 재시작하고 나서 다시 확인해 볼게.
+a29	adapt	오랜만에 영화 보러 가고 싶다	오랜만에 영화 보러 가고 싶다.
+a30	adapt	문서 정리는 내가 맡을게	문서 정리는 내가 맡을게.
+t01	test	오늘 저녁 약속은 다음 주로 미루자	오늘 저녁 약속은 다음 주로 미루자.
+t02	test	이 쿼리는 인덱스를 안 타서 느린 것 같아	이 쿼리는 인덱스를 안 타서 느린 것 같아.
+t03	test	회의록은 공유 폴더에 올려 뒀어요	회의록은 공유 폴더에 올려 뒀어요.
+t04	test	아까 보낸 메일 확인했어	아까 보낸 메일 확인했어?
+t05	test	이번 주는 야근 없이 끝내고 싶다	이번 주는 야근 없이 끝내고 싶다.
+t06	test	변수 이름을 좀 더 알아보기 쉽게 바꾸자	변수 이름을 좀 더 알아보기 쉽게 바꾸자.
+t07	test	동생이 다음 달에 결혼한대	동생이 다음 달에 결혼한대.
+t08	test	요청이 몰리면 큐가 금방 가득 차	요청이 몰리면 큐가 금방 가득 차.
+t09	test	주차는 건물 뒤편에 하면 돼요	주차는 건물 뒤편에 하면 돼요.
+t10	test	단위 테스트부터 먼저 고치고 통합 테스트 볼게	단위 테스트부터 먼저 고치고 통합 테스트 볼게.
+t11	test	감기 기운이 있어서 오늘은 일찍 잘게	감기 기운이 있어서 오늘은 일찍 잘게.
+t12	test	응답 속도가 어제보다 확실히 빨라졌어	응답 속도가 어제보다 확실히 빨라졌어.
+t13	test	휴가 신청은 이번 주까지 해야 돼	휴가 신청은 이번 주까지 해야 돼.
+t14	test	설정 파일 경로가 바뀌어서 못 찾는 거였어	설정 파일 경로가 바뀌어서 못 찾는 거였어.
+t15	test	고양이가 또 키보드 위에 올라갔어	고양이가 또 키보드 위에 올라갔어.
+t16	test	스레드 하나가 계속 잠겨 있는 것 같아	스레드 하나가 계속 잠겨 있는 것 같아.
+t17	test	내일 비 온다니까 우산 챙겨	내일 비 온다니까 우산 챙겨.
+t18	test	권한 문제라서 관리자한테 요청해야 해	권한 문제라서 관리자한테 요청해야 해.
+t19	test	이번 달 전기 요금이 많이 나왔네	이번 달 전기 요금이 많이 나왔네.
+t20	test	로그 레벨을 디버그로 올려서 다시 돌려 봐	로그 레벨을 디버그로 올려서 다시 돌려 봐.
+t21	test	퇴근하고 같이 저녁 먹을래	퇴근하고 같이 저녁 먹을래?
+t22	test	배포 전에 체크리스트 한 번만 더 보자	배포 전에 체크리스트 한 번만 더 보자.
+t23	test	지하철에 사람이 너무 많았어	지하철에 사람이 너무 많았어.
+t24	test	이 기능은 다음 버전에 넣는 걸로 하자	이 기능은 다음 버전에 넣는 걸로 하자.
+t25	test	방 청소는 주말에 몰아서 할게	방 청소는 주말에 몰아서 할게.
+t26	test	네트워크가 끊겨서 업로드가 중간에 멈췄어	네트워크가 끊겨서 업로드가 중간에 멈췄어.
+t27	test	다음 회의 때 이 숫자들 다시 확인해 주세요	다음 회의 때 이 숫자들 다시 확인해 주세요.
+t28	test	오늘따라 커피가 유난히 맛있다	오늘따라 커피가 유난히 맛있다.
+t29	test	예외 처리를 빠뜨려서 앱이 죽었어	예외 처리를 빠뜨려서 앱이 죽었어.
+t30	test	내일은 재택이라 집에서 일할게	내일은 재택이라 집에서 일할게.
+v01	vocab	Supabase 정책 다시 확인해 줘	Supabase 정책 다시 확인해 줘.	Supabase
+v02	vocab	Kubernetes 파드가 계속 재시작돼	Kubernetes 파드가 계속 재시작돼.	Kubernetes
+v03	vocab	Idiolect 벤치 다시 돌려 볼게	Idiolect 벤치 다시 돌려 볼게.	Idiolect
+v04	vocab	TCPGen 체크포인트 버전 올렸어	TCPGen 체크포인트 버전 올렸어.	TCPGen
+v05	vocab	MLX로 변환하니까 훨씬 빨라졌어	MLX로 변환하니까 훨씬 빨라졌어.	MLX
+v06	vocab	Cohere 인코더 특징을 캐싱해 두자	Cohere 인코더 특징을 캐싱해 두자.	Cohere
+v07	vocab	Qwen 디코더로 재채점해 보자	Qwen 디코더로 재채점해 보자.	Qwen
+v08	vocab	LoRA 랭크는 여덟로 할게	LoRA 랭크는 여덟로 할게.	LoRA
+v09	vocab	KsponSpeech 태그 정리부터 해야 돼	KsponSpeech 태그 정리부터 해야 돼.	KsponSpeech
+v10	vocab	Claudlet 창이 또 숨었어	Claudlet 창이 또 숨었어.	Claudlet
+v11	vocab	Ponytail 모드로 리뷰해 줘	Ponytail 모드로 리뷰해 줘.	Ponytail
+v12	vocab	Lancet으로 파일 검색해 봐	Lancet으로 파일 검색해 봐.	Lancet
+v13	vocab	Two-Tower 점수가 너무 낮게 나와	Two-Tower 점수가 너무 낮게 나와.	Two-Tower
+v14	vocab	Zipformer 레시피 한번 볼까	Zipformer 레시피 한번 볼까?	Zipformer
+v15	vocab	FastAPI 서버 로그 좀 보여 줘	FastAPI 서버 로그 좀 보여 줘.	FastAPI
+v16	vocab	Supabase에서 테이블 하나 더 만들자	Supabase에서 테이블 하나 더 만들자.	Supabase
+v17	vocab	Kubernetes 노드를 하나 늘려야겠어	Kubernetes 노드를 하나 늘려야겠어.	Kubernetes
+v18	vocab	Idiolect 앱 업데이트 나왔어	Idiolect 앱 업데이트 나왔어.	Idiolect
+v19	vocab	TCPGen 복사 기준을 다시 봐야 해	TCPGen 복사 기준을 다시 봐야 해.	TCPGen
+v20	vocab	MLX 캐시를 비워 줘	MLX 캐시를 비워 줘.	MLX
+v21	vocab	Cohere 모델이 더 작고 빠르더라	Cohere 모델이 더 작고 빠르더라.	Cohere
+v22	vocab	Qwen이 용어는 더 잘 맞히던데	Qwen이 용어는 더 잘 맞히던데.	Qwen
+v23	vocab	LoRA 붙인 버전이랑 비교해 봐	LoRA 붙인 버전이랑 비교해 봐.	LoRA
+v24	vocab	KsponSpeech 평가셋으로 돌려 봐	KsponSpeech 평가셋으로 돌려 봐.	KsponSpeech
+v25	vocab	Claudlet 크기 좀 줄여 줘	Claudlet 크기 좀 줄여 줘.	Claudlet
+v26	vocab	Ponytail 설정 기본값으로 돌려 줘	Ponytail 설정 기본값으로 돌려 줘.	Ponytail
+v27	vocab	Lancet 인덱스가 깨진 것 같아	Lancet 인덱스가 깨진 것 같아.	Lancet
+v28	vocab	Two-Tower 다시 학습시켜 보자	Two-Tower 다시 학습시켜 보자.	Two-Tower
+v29	vocab	Zipformer랑 Conformer 비교해 볼까	Zipformer랑 Conformer 비교해 볼까?	Zipformer
+v30	vocab	FastAPI랑 Supabase 연동 끝났어	FastAPI랑 Supabase 연동 끝났어.	FastAPI,Supabase
+c01	clean	어 그러니까 내일 회의는 취소하자	내일 회의는 취소하자.
+c02	clean	음 세 시에 아니 네 시에 보자	네 시에 보자.
+c03	clean	그 뭐냐 그 파일 이름이 기억이 안 나	그 파일 이름이 기억이 안 나.
+c04	clean	어 이거 이거 다시 돌려 봐	이거 다시 돌려 봐.
+c05	clean	오늘 저녁에 뭐 먹지	오늘 저녁에 뭐 먹지?
+c06	clean	음 그 약간 느린 것 같아요	약간 느린 것 같아요.
+c07	clean	월요일에 아 아니다 화요일에 배포하자	화요일에 배포하자.
+c08	clean	이게 뭐야 진짜 웃기다	이게 뭐야? 진짜 웃기다.
+c09	clean	어 저기 메일로 보내 주세요	메일로 보내 주세요.
+c10	clean	음 그니까 결론은 다음 주에 하자는 거지	결론은 다음 주에 하자는 거지?
+c11	clean	우유 두 개 아니 세 개 사 와	우유 세 개 사 와.
+c12	clean	어 제가 제가 확인해 볼게요	제가 확인해 볼게요.

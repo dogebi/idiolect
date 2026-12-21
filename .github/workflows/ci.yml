@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  macos-build-and-test:
+    name: macOS 15 (Rust + Swift 6 + Self-Test)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust & Swift build artifacts
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+            .build
+          key: macos15-${{ hashFiles('Cargo.lock', 'Package.swift') }}
+          restore-keys: |
+            macos15-
+
+      - name: Validate shell scripts and Python daemon syntax
+        run: |
+          bash -n install.sh scripts/build_app.sh
+          python3 -m py_compile scripts/idiolect_asr_daemon.py training/idiolect-asr/*.py
+
+      - name: Run Rust core unit tests
+        run: cargo test --workspace --verbose
+
+      - name: Build Idiolect.app bundle (Rust + Swift 6)
+        run: ./scripts/build_app.sh
+
+      - name: Run integrated FFI & pipeline self-test
+        run: ./dist/Idiolect.app/Contents/MacOS/IdiolectApp --self-test

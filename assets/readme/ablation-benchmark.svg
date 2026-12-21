@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 512" width="1080" height="512">
+  <defs>
+    <pattern id="dotGridAb" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#DDD7C9" opacity="0.7"/>
+    </pattern>
+    <filter id="abShadow" x="-3%" y="-5%" width="106%" height="114%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#141413" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <rect x="2" y="2" width="1076" height="508" rx="20" fill="#F6F3EC" stroke="#1C1B19" stroke-width="1.8"/>
+  <rect x="3" y="3" width="1074" height="506" rx="19" fill="url(#dotGridAb)"/>
+
+  <!-- Header -->
+  <g transform="translate(28, 22)">
+    <circle cx="8" cy="11" r="4.5" fill="#15803D"/>
+    <text x="22" y="15" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="700" font-size="11.5" letter-spacing="0.8" fill="#1C1B19">ABLATION BENCHMARK · STOCK ASR vs V0.6 ONLY vs FULL IDIOLECT PIPELINE</text>
+
+    <!-- Legend -->
+    <g transform="translate(606, 2)">
+      <rect x="0" y="3" width="11" height="11" rx="3" fill="#B8B3A6"/>
+      <text x="16" y="12.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#52524D">Stock 0.6B</text>
+
+      <rect x="102" y="3" width="11" height="11" rx="3" fill="#D97757"/>
+      <text x="118" y="12.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#52524D">v0.6 (No RAG/ctx)</text>
+
+      <rect x="256" y="3" width="11" height="11" rx="3" fill="#141413"/>
+      <text x="272" y="12.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="700" font-size="10" fill="#141413">Full Pipeline (+RAG/ctx)</text>
+    </g>
+  </g>
+  <line x1="28" y1="54" x2="1052" y2="54" stroke="#E2DCD0" stroke-width="1"/>
+
+  <!-- Chart Card -->
+  <g transform="translate(28, 68)" filter="url(#abShadow)">
+    <rect x="0" y="0" width="1024" height="260" rx="14" fill="#FCFBF7" stroke="#1C1B19" stroke-width="1.4"/>
+    <text x="20" y="24" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="700" font-size="10" fill="#84827A">HELD-OUT ERROR RATE (LOWER IS BETTER · 0% = PERFECT)</text>
+
+    <!-- Scale guide lines (x=250 to x=850 => 600px = 100%) -->
+    <g stroke="#EAE4D8" stroke-width="1" stroke-dasharray="3 3">
+      <line x1="250" y1="36" x2="250" y2="244"/>
+      <line x1="400" y1="36" x2="400" y2="244"/>
+      <line x1="550" y1="36" x2="550" y2="244"/>
+      <line x1="700" y1="36" x2="700" y2="244"/>
+      <line x1="850" y1="36" x2="850" y2="244"/>
+    </g>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" fill="#9A968C">
+      <text x="250" y="254" text-anchor="middle">0%</text>
+      <text x="400" y="254" text-anchor="middle">25%</text>
+      <text x="550" y="254" text-anchor="middle">50%</text>
+      <text x="700" y="254" text-anchor="middle">75%</text>
+      <text x="850" y="254" text-anchor="middle">100%</text>
+    </g>
+
+    <!-- Row 1: Unseen EN Terms (45.5 -> 39.1 -> 5.3) -->
+    <g transform="translate(0, 42)">
+      <text x="20" y="16" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-weight="700" font-size="12.5" fill="#141413">Unseen EN Tech Terms</text>
+      <text x="20" y="31" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#84827A">Hit: 30% -> 0% -> 100%</text>
+      <rect x="250" y="2" width="273" height="9" rx="4.5" fill="#B8B3A6"/>
+      <text x="529" y="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#78756C">45.5%</text>
+      <rect x="250" y="14" width="235" height="9" rx="4.5" fill="#D97757"/>
+      <text x="491" y="22" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#B85332">39.1%</text>
+      <rect x="250" y="26" width="32" height="9" rx="4.5" fill="#141413"/>
+      <text x="288" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="700" font-size="10" fill="#15803D">5.3%</text>
+      <rect x="912" y="9" width="92" height="22" rx="11" fill="#ECFDF3" stroke="#BBF7D0" stroke-width="1"/>
+      <text x="958" y="23.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="700" font-size="10.5" fill="#15803D">-88% ERR</text>
+    </g>
+
+    <!-- Row 2: Unseen KO Loanwords (42.0 -> 36.0 -> 0.5) -->
+    <g transform="translate(0, 84)">
+      <text x="20" y="16" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-weight="700" font-size="12.5" fill="#141413">Unseen KO Terms</text>
+      <text x="20" y="31" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#84827A">Hit: 60% -> 0% -> 90%</text>
+      <rect x="250" y="2" width="252" height="9" rx="4.5" fill="#B8B3A6"/>
+      <text x="508" y="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#78756C">42.0%</text>
+      <rect x="250" y="14" width="216" height="9" rx="4.5" fill="#D97757"/>
+      <text x="472" y="22" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#B85332">36.0%</text>
+      <rect x="250" y="26" width="5" height="9" rx="2.5" fill="#141413"/>
+      <text x="261" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="700" font-size="10" fill="#15803D">0.48%</text>
+      <rect x="912" y="9" width="92" height="22" rx="11" fill="#ECFDF3" stroke="#BBF7D0" stroke-width="1"/>
+      <text x="958" y="23.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="700" font-size="10.5" fill="#15803D">-99% ERR</text>
+    </g>
+
+    <!-- Row 3: Multi Code-Switch (44.5 -> 44.0 -> 7.9) -->
+    <g transform="translate(0, 126)">
+      <text x="20" y="16" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-weight="700" font-size="12.5" fill="#141413">Multi Code-Switching</text>
+      <text x="20" y="31" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#84827A">Hit: 40% -> 0% -> 100%</text>
+      <rect x="250" y="2" width="267" height="9" rx="4.5" fill="#B8B3A6"/>
+      <text x="523" y="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#78756C">44.5%</text>
+      <rect x="250" y="14" width="264" height="9" rx="4.5" fill="#D97757"/>
+      <text x="520" y="22" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#B85332">44.0%</text>
+      <rect x="250" y="26" width="47" height="9" rx="4.5" fill="#141413"/>
+      <text x="303" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="700" font-size="10" fill="#15803D">7.9%</text>
+      <rect x="912" y="9" width="92" height="22" rx="11" fill="#ECFDF3" stroke="#BBF7D0" stroke-width="1"/>
+      <text x="958" y="23.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="700" font-size="10.5" fill="#15803D">-82% ERR</text>
+    </g>
+
+    <!-- Row 4: 2-Turn Context Continuity (12.5 -> 9.5 -> 0.0) -->
+    <g transform="translate(0, 168)">
+      <text x="20" y="16" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-weight="700" font-size="12.5" fill="#141413">2-Turn Context (ctx=)</text>
+      <text x="20" y="31" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#84827A">Homophone &amp; Continuity</text>
+      <rect x="250" y="2" width="75" height="9" rx="4.5" fill="#B8B3A6"/>
+      <text x="331" y="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#78756C">12.5%</text>
+      <rect x="250" y="14" width="57" height="9" rx="4.5" fill="#D97757"/>
+      <text x="313" y="22" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#B85332">9.5%</text>
+      <rect x="250" y="26" width="4" height="9" rx="2" fill="#15803D"/>
+      <text x="260" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="700" font-size="10" fill="#15803D">0.00% (5/5)</text>
+      <rect x="912" y="9" width="92" height="22" rx="11" fill="#141413"/>
+      <text x="958" y="23.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="700" font-size="10.5" fill="#34D399">-100% ERR</text>
+    </g>
+
+    <!-- Row 5: Fast + Noisy Speech (89.2 -> 71.0 -> 51.6) -->
+    <g transform="translate(0, 210)">
+      <text x="20" y="16" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-weight="700" font-size="12.5" fill="#141413">1.15x Fast + 16dB Noise</text>
+      <text x="20" y="31" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#84827A">Vocab Hit: 0% -> 0% -> 75%</text>
+      <rect x="250" y="2" width="535" height="9" rx="4.5" fill="#B8B3A6"/>
+      <text x="791" y="10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#78756C">89.2%</text>
+      <rect x="250" y="14" width="426" height="9" rx="4.5" fill="#D97757"/>
+      <text x="682" y="22" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#B85332">71.0%</text>
+      <rect x="250" y="26" width="310" height="9" rx="4.5" fill="#141413"/>
+      <text x="566" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="700" font-size="10" fill="#15803D">51.6%</text>
+      <rect x="912" y="9" width="92" height="22" rx="11" fill="#ECFDF3" stroke="#BBF7D0" stroke-width="1"/>
+      <text x="958" y="23.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="700" font-size="10.5" fill="#15803D">-42% ERR</text>
+    </g>
+  </g>
+
+  <!-- Bottom Real Before/After Examples -->
+  <g transform="translate(28, 344)" filter="url(#abShadow)">
+    <rect x="0" y="0" width="1024" height="142" rx="14" fill="#141413"/>
+    <text x="20" y="24" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="700" font-size="10" letter-spacing="0.6" fill="#A1A1AA">REAL HELD-OUT EXAMPLES (SAME AUDIO, WITH vs WITHOUT IDIOLECT RAG PIPELINE)</text>
+
+    <!-- Example 1 -->
+    <g transform="translate(20, 38)">
+      <rect x="0" y="0" width="484" height="88" rx="10" fill="#1E1D1B" stroke="#2F2D29" stroke-width="1"/>
+      <text x="12" y="20" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#9E9B93">STOCK 0.6B   :</text>
+      <text x="104" y="20" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif" font-size="11.5" fill="#A1A1AA">어앤트로피키온존체스트라운센가 보자 발르게 군란 소요</text>
+      <text x="12" y="46" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#E69A7E">v0.6 NO RAG  :</text>
+      <text x="104" y="46" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif" font-size="11.5" fill="#E69A7E">Android 폴더 비공존 테스트가 생각보다 빠르게 끝났어요.</text>
+      <text x="12" y="72" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="700" font-size="9.5" fill="#34D399">FULL IDIOLECT:</text>
+      <text x="104" y="72" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif" font-weight="700" font-size="11.5" fill="#FAF8F4">Anthropic 연동 테스트가 생각보다 빠르게 끝났어요.</text>
+    </g>
+
+    <!-- Example 2 -->
+    <g transform="translate(520, 38)">
+      <rect x="0" y="0" width="484" height="88" rx="10" fill="#1E1D1B" stroke="#2F2D29" stroke-width="1"/>
+      <text x="12" y="20" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#9E9B93">STOCK 0.6B   :</text>
+      <text x="104" y="20" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif" font-size="11.5" fill="#A1A1AA">음이란 구분을 지수적으로 두르려면 좀 확인해 볼게요.</text>
+      <text x="12" y="46" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#E69A7E">v0.6 NO RAG  :</text>
+      <text x="104" y="46" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif" font-size="11.5" fill="#E69A7E">일단 구분해 치수 쪽 로그를 먼저 확인해 볼게요.</text>
+      <text x="12" y="72" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="700" font-size="9.5" fill="#34D399">FULL IDIOLECT:</text>
+      <text x="104" y="72" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif" font-weight="700" font-size="11.5" fill="#FAF8F4">Kubernetes 쪽 로그를 먼저 확인해 볼게요.</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,42 @@
+# macOS
+.DS_Store
+*.swp
+*.swo
+
+# Swift & Xcode
+.build/
+.swiftpm/
+*.xcodeproj/
+*.xcworkspace/
+DerivedData/
+
+# Rust
+target/
+
+# Built app bundle
+dist/
+
+# Python / MLX / Local experiments & model artifacts
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.cache/
+experiments/
+training/*/data/
+training/*/checkpoints/
+training/idiolect-asr/export/
+training/idiolect-asr/outputs/
+*.safetensors
+*.gguf
+*.bin
+*.npy
+*.npz
+*.wav
+*.m4a
+*.mp3
+*.part
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm

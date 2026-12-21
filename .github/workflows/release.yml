@@ -1,0 +1,102 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v0.1.0)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    name: Build, Release & Update Homebrew Cask
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Resolve version
+        id: ver
+        run: |
+          TAG="${{ github.event.inputs.tag || github.ref_name }}"
+          VER="${TAG#v}"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "version=${VER}" >> "$GITHUB_OUTPUT"
+
+      - name: Run Rust tests & build Idiolect.app
+        run: |
+          cargo test --workspace
+          ./scripts/build_app.sh
+          ./dist/Idiolect.app/Contents/MacOS/IdiolectApp --self-test
+          # Guard: never overwrite a full local release with a stripped CI bundle missing native MLX/weights
+          for req in libidiolect_mlx.dylib qwen_two_tower_v0.3.npz verbatim_lora.safetensors; do
+            if [ ! -f "dist/Idiolect.app/Contents/Resources/${req}" ]; then
+              echo "Skipping release upload: missing bundled resource '${req}' on CI runner (use local full release)."
+              echo "skip_upload=true" >> "$GITHUB_ENV"
+              break
+            fi
+          done
+
+      - name: Package macOS arm64 DMG, zip & checksums
+        if: env.skip_upload != 'true'
+        run: |
+          VER="${{ steps.ver.outputs.version }}"
+          ZIP_ASSET="Idiolect-${VER}-macos-arm64.zip"
+          DMG_ASSET="Idiolect-${VER}-macos-arm64.dmg"
+          DMG_LATEST="Idiolect-macos-arm64.dmg"
+
+          ditto -c -k --sequesterRsrc --keepParent dist/Idiolect.app "${ZIP_ASSET}"
+          chmod +x ./scripts/build_dmg.sh
+          ./scripts/build_dmg.sh "${DMG_ASSET}" dist/Idiolect.app
+          cp "${DMG_ASSET}" "${DMG_LATEST}"
+
+          shasum -a 256 "${DMG_ASSET}" "${ZIP_ASSET}" > SHA256SUMS.txt
+          ZIP_SHA="$(shasum -a 256 "${ZIP_ASSET}" | awk '{print $1}')"
+          echo "zip_asset=${ZIP_ASSET}" >> "$GITHUB_ENV"
+          echo "dmg_asset=${DMG_ASSET}" >> "$GITHUB_ENV"
+          echo "dmg_latest=${DMG_LATEST}" >> "$GITHUB_ENV"
+          echo "sha256=${ZIP_SHA}" >> "$GITHUB_ENV"
+          cat SHA256SUMS.txt
+
+      - name: Publish GitHub Release
+        if: env.skip_upload != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ steps.ver.outputs.tag }}"
+          ZIP_ASSET="${{ env.zip_asset }}"
+          DMG_ASSET="${{ env.dmg_asset }}"
+          DMG_LATEST="${{ env.dmg_latest }}"
+          gh release create "${TAG}" "${DMG_ASSET}" "${DMG_LATEST}" "${ZIP_ASSET}" SHA256SUMS.txt \
+            --title "Idiolect ${TAG}" \
+            --generate-notes \
+            --latest || \
+          gh release upload "${TAG}" "${DMG_ASSET}" "${DMG_LATEST}" "${ZIP_ASSET}" SHA256SUMS.txt --clobber
+
+      - name: Update Homebrew Cask (Casks/idiolect.rb)
+        if: env.skip_upload != 'true'
+        run: |
+          VER="${{ steps.ver.outputs.version }}"
+          SHA="${{ env.sha256 }}"
+          git fetch origin main
+          git checkout -B main origin/main
+          sed -i '' "s/version \".*\"/version \"${VER}\"/" Casks/idiolect.rb
+          sed -i '' "s/sha256 .*/sha256 \"${SHA}\"/" Casks/idiolect.rb
+          if ! git diff --quiet Casks/idiolect.rb; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add Casks/idiolect.rb
+            git commit -m "chore(cask): bump idiolect to ${VER}"
+            git push origin main
+          fi

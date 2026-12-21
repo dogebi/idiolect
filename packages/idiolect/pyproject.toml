@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "idiolect-core"
+version = "0.3.0"
+description = "OS-independent, pure-NumPy Personalized Audio RAG & Voice Reranking engine for local and streaming ASR (<1ms)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [
+    { name = "Jongmin Lee", email = "cree1116@users.noreply.github.com" },
+]
+keywords = [
+    "asr",
+    "speech-to-text",
+    "audio-rag",
+    "personalization",
+    "reranker",
+    "two-tower",
+    "phonetics",
+    "korean",
+    "multilingual",
+    "numpy",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.urls]
+Homepage = "https://cree1116.github.io/idiolect/"
+Documentation = "https://cree1116.github.io/idiolect/docs/"
+Repository = "https://github.com/CREE1116/idiolect"
+Issues = "https://github.com/CREE1116/idiolect/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["idiolect*"]

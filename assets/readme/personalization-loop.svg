@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 310" width="1080" height="310">
+  <defs>
+    <pattern id="dotGrid2" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#DDD7C9" opacity="0.7"/>
+    </pattern>
+    <filter id="cardShadow2" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#141413" flood-opacity="0.06"/>
+    </filter>
+    <filter id="darkShadow2" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#141413" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <!-- Outer Editorial Canvas -->
+  <rect x="2" y="2" width="1076" height="306" rx="20" fill="#F6F3EC" stroke="#1C1B19" stroke-width="1.8"/>
+  <rect x="3" y="3" width="1074" height="304" rx="19" fill="url(#dotGrid2)"/>
+
+  <!-- Header -->
+  <g transform="translate(28, 22)">
+    <circle cx="8" cy="11" r="4.5" fill="#15803D"/>
+    <text x="22" y="15" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="700" font-size="11.5" letter-spacing="0.9" fill="#1C1B19">4-LAYER SILENT PERSONALIZATION ENGINE</text>
+    <rect x="814" y="0" width="210" height="22" rx="11" fill="#FCFBF7" stroke="#D6CFC0" stroke-width="1"/>
+    <text x="919" y="14.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="600" font-size="10" fill="#52524D">Zero Popups · Local 0700/0600</text>
+  </g>
+  <line x1="28" y1="54" x2="1052" y2="54" stroke="#E2DCD0" stroke-width="1"/>
+
+  <!-- LAYER 1: RUST LEXICON -->
+  <g transform="translate(28, 72)" filter="url(#cardShadow2)">
+    <rect x="0" y="0" width="242" height="172" rx="14" fill="#FCFBF7" stroke="#1C1B19" stroke-width="1.5"/>
+    <text x="16" y="26" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="700" font-size="10" fill="#84827A">LAYER 1 · RUST CORE</text>
+    <text x="16" y="52" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-weight="700" font-size="16" fill="#141413">Smart Lexicon</text>
+    <text x="16" y="76" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#4A4842">LCS Multi-Edit Isolation</text>
+    <text x="16" y="94" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#4A4842">Space-Insensitive Rescue</text>
+    <text x="16" y="112" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#4A4842">Semantic Anti-Poisoning</text>
+    <rect x="14" y="132" width="214" height="24" rx="7" fill="#ECFDF3" stroke="#BBF7D0" stroke-width="1"/>
+    <text x="121" y="147.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="700" font-size="10" fill="#15803D">&lt;1ms · App -&gt; Common</text>
+  </g>
+
+  <!-- LAYER 2: ACOUSTIC RAG -->
+  <g transform="translate(288, 72)" filter="url(#cardShadow2)">
+    <rect x="0" y="0" width="242" height="172" rx="14" fill="#FCFBF7" stroke="#1C1B19" stroke-width="1.5"/>
+    <text x="16" y="26" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="700" font-size="10" fill="#B85332">LAYER 2 · VOICE MEMORY</text>
+    <text x="16" y="52" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-weight="700" font-size="16" fill="#141413">Acoustic RAG (NMS)</text>
+    <text x="16" y="76" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#4A4842">Per-Window Temporal NMS</text>
+    <text x="16" y="94" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#4A4842">App + Lang + Freq Scoring</text>
+    <text x="16" y="112" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#4A4842">IDE: Docker · Chat: 도커</text>
+    <rect x="14" y="132" width="214" height="24" rx="7" fill="#FDF2EE" stroke="#EBC5B6" stroke-width="1"/>
+    <text x="121" y="147.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="700" font-size="10" fill="#B85332">&lt;0.5ms · Max 4,000 Windows</text>
+  </g>
+
+  <!-- LAYER 3: CONTEXT & STYLE -->
+  <g transform="translate(548, 72)" filter="url(#cardShadow2)">
+    <rect x="0" y="0" width="242" height="172" rx="14" fill="#FCFBF7" stroke="#1C1B19" stroke-width="1.5"/>
+    <text x="16" y="26" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="700" font-size="10" fill="#84827A">LAYER 3 · V0.6 PROMPTING</text>
+    <text x="16" y="52" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-weight="700" font-size="16" fill="#141413">Context &amp; Style</text>
+    <text x="16" y="76" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#4A4842">60s 2-Turn ctx= Continuity</text>
+    <text x="16" y="94" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#4A4842">Messenger style=casual</text>
+    <text x="16" y="112" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#4A4842">Hard-Negative Distractor Safe</text>
+    <rect x="14" y="132" width="214" height="24" rx="7" fill="#F2EEE4" stroke="#DDD6C7" stroke-width="1"/>
+    <text x="121" y="147.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="600" font-size="10" fill="#52524D">91.7% Hard-Neg · 100% ctx=</text>
+  </g>
+
+  <!-- LAYER 4: PERSONAL LORA (DARK HERO) -->
+  <g transform="translate(808, 68)" filter="url(#darkShadow2)">
+    <rect x="0" y="0" width="244" height="180" rx="15" fill="#141413"/>
+    <text x="16" y="28" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="700" font-size="10" fill="#A1A1AA">LAYER 4 · END-TO-END MLX</text>
+    <text x="16" y="54" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-weight="700" font-size="16.5" fill="#FAF8F4">Personal LoRA (r=4)</text>
+    <text x="16" y="78" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#D4D2CA">Audio Tower[-2:] + Proj (228KB)</text>
+    <text x="16" y="96" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#D4D2CA">Qwen3 Decoder LoRA (4.5MB)</text>
+    <text x="16" y="114" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#D4D2CA">2:1 Implicit Positive Replay</text>
+    <rect x="14" y="136" width="216" height="24" rx="7" fill="#1F2E28" stroke="#2D5A47" stroke-width="1"/>
+    <text x="122" y="151.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="700" font-size="10" fill="#34D399">Auto-Train · Hot-Reload</text>
+  </g>
+
+  <!-- Bottom Privacy Footer Bar -->
+  <g transform="translate(28, 264)">
+    <rect x="0" y="0" width="1024" height="26" rx="8" fill="#EFEAE0" stroke="#DDD6C7" stroke-width="1"/>
+    <text x="512" y="16.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="600" font-size="10" fill="#52524D">PRIVACY GUARANTEE · Raw PCM audio is discarded in RAM immediately · Only encrypted-permission (0600) feature tensors stay on your Mac</text>
+  </g>
+</svg>

@@ -1,0 +1,278 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 924" width="1220" height="924">
+  <defs>
+    <marker id="arrowInk" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1F2937"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrowMint" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#16A34A"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#EA580C"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#7C3AED"/>
+    </marker>
+    <filter id="softShadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#111827" flood-opacity="0.05"/>
+    </filter>
+  </defs>
+
+  <!-- Crisp Academic Paper Background -->
+  <rect x="0" y="0" width="1220" height="924" rx="14" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <g transform="translate(40, 28)">
+    <text x="0" y="10" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-weight="700" font-size="10.5" letter-spacing="1.1" fill="#6B7280">FIGURE 1 · IDIOLECT ARCHITECTURE</text>
+    <text x="0" y="34" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-weight="800" font-size="19.5" fill="#111827">Idiolect: 1-Pass On-Device ASR · Audio RAG V5 · 18-Layer LN Joint Co-Adaptation</text>
+    <text x="0" y="54" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#4B5563">28-Layer LLM Decoder 100% Frozen · 18-Layer Audio-Tower LayerNorm-Only (132 KB) · Pure-NumPy Audio RAG V5 (&lt;1ms)</text>
+
+    <!-- Legend pills -->
+    <g transform="translate(0, 68)">
+      <rect x="0" y="0" width="13" height="13" rx="3" fill="#DCEBFA" stroke="#3B82F6" stroke-width="1.2"/>
+      <text x="19" y="10.5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#374151">Frozen Weights</text>
+
+      <rect x="165" y="0" width="13" height="13" rx="3" fill="#FDE68A" stroke="#D97706" stroke-width="1.4"/>
+      <text x="184" y="10.5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="10.5" fill="#92400E">Trainable (66K · 132 KB)</text>
+
+      <rect x="372" y="0" width="13" height="13" rx="3" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.2"/>
+      <text x="391" y="10.5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#166534">Audio RAG V5 (&lt;1ms, NumPy)</text>
+
+      <rect x="598" y="0" width="13" height="13" rx="3" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.2"/>
+      <text x="617" y="10.5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#9A3412">Silent Feedback &amp; Co-Adaptation</text>
+    </g>
+  </g>
+  <line x1="40" y1="118" x2="1180" y2="118" stroke="#E5E7EB" stroke-width="1"/>
+
+  <!-- Column Headers (well above all boxes) -->
+  <text x="234" y="142" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-weight="700" font-size="11" letter-spacing="0.3" fill="#374151">1. Acoustic Encoder &amp; Adaptation</text>
+  <text x="612" y="142" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-weight="700" font-size="11" letter-spacing="0.3" fill="#15803D">2. Audio RAG V5 (packages/idiolect · &lt;1ms)</text>
+  <text x="996" y="142" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-weight="700" font-size="11" letter-spacing="0.3" fill="#374151">3. 1-Pass LLM Decoder (100% Frozen)</text>
+
+  <!-- ======================================================================= -->
+  <!-- COLUMN 1 (LEFT): ACOUSTIC ENCODER (BOTTOM -> TOP, TRANSFORMER STYLE)    -->
+  <!-- ======================================================================= -->
+
+  <!-- Bottom Input: 16kHz PCM -->
+  <rect x="102" y="646" width="264" height="44" rx="7" fill="#FFE4E6" stroke="#E11D48" stroke-width="1.35"/>
+  <text x="234.0" y="664.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="12" fill="#111827">16kHz PCM Audio Input</text>
+  <text x="234.0" y="680.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-size="9.3" fill="#4B5563">CoreAudio HAL · A2DP Safe · RAM Only</text>
+  <path d="M 234 646 L 234 623" fill="none" stroke="#1F2937" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowInk)"/>
+
+  <!-- Rust DSP -->
+  <rect x="102" y="575" width="264" height="44" rx="7" fill="#FFE4E6" stroke="#E11D48" stroke-width="1.35"/>
+  <text x="234.0" y="593.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="12" fill="#111827">Rust DSP Front-End</text>
+  <text x="234.0" y="609.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-size="9.3" fill="#4B5563">AEC · Auto-Denoise · Cadence (&lt;0.3ms)</text>
+  <path d="M 234 575 L 234 552" fill="none" stroke="#1F2937" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowInk)"/>
+
+  <!-- Mel + 2D Conv -->
+  <rect x="102" y="504" width="264" height="44" rx="7" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.35"/>
+  <text x="234.0" y="522.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="12" fill="#111827">Mel Spectrogram + 2D Conv</text>
+  <text x="234.0" y="538.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-size="9.3" fill="#4B5563">Subsampling → front-end features h₀</text>
+  <path d="M 234 504 L 234 467" fill="none" stroke="#1F2937" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowInk)"/>
+  <text x="244" y="489" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-weight="700" font-size="10.5" fill="#4B5563">h₀</text>
+
+  <!-- 18x Audio-Tower Grey Stack Box -->
+  <rect x="94" y="268" width="280" height="198" rx="14" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.3" filter="url(#softShadow)"/>
+
+  <!-- 18x label clearly separated from left feedback rail -->
+  <text x="64" y="364" text-anchor="middle" font-family="'Georgia', 'Times New Roman', 'AppleMyungjo', serif" font-weight="700" font-size="18" fill="#111827">18×</text>
+  <text x="64" y="379" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="8.2" fill="#6B7280">Audio-Tower</text>
+
+  <!-- Inside 18x Stack (Bottom -> Top): Attn -> LN1 -> FFN -> LN2 -->
+  <path d="M 234 456 L 114 456 L 114 391 L 130 391" fill="none" stroke="#6B7280" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#arrowInk)"/>
+  <rect x="136" y="418" width="212" height="32" rx="7" fill="#DCEBFA" stroke="#3B82F6" stroke-width="1.35"/>
+  <text x="242.0" y="438.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="11.5" fill="#111827">Multi-Head Self-Attention</text>
+  <rect x="316" y="410" width="26" height="16" rx="8" fill="#3B82F6"/>
+  <text x="329.0" y="421" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-weight="700" font-size="9" fill="#FFFFFF">❄</text>
+  <path d="M 242 418 L 242 407" fill="none" stroke="#1F2937" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowInk)"/>
+  <rect x="136" y="377" width="212" height="28" rx="7" fill="#FDE68A" stroke="#D97706" stroke-width="1.8"/>
+  <text x="242.0" y="395.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="11.5" fill="#111827">Add &amp; LayerNorm ★</text>
+
+  <path d="M 242 377 L 242 362" fill="none" stroke="#1F2937" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowInk)"/>
+
+  <path d="M 242 369 L 114 369 L 114 296 L 130 296" fill="none" stroke="#6B7280" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#arrowInk)"/>
+  <rect x="136" y="326" width="212" height="32" rx="7" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.35"/>
+  <text x="242.0" y="346.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="11.5" fill="#111827">Feed-Forward Network</text>
+  <rect x="316" y="318" width="26" height="16" rx="8" fill="#0284C7"/>
+  <text x="329.0" y="329" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-weight="700" font-size="9" fill="#FFFFFF">❄</text>
+  <path d="M 242 326 L 242 315" fill="none" stroke="#1F2937" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowInk)"/>
+  <rect x="136" y="282" width="212" height="28" rx="7" fill="#FDE68A" stroke="#D97706" stroke-width="1.8"/>
+  <text x="242.0" y="300.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="11.5" fill="#111827">Add &amp; LayerNorm ★</text>
+
+  <!-- Arrow 18x Stack -> Projector -->
+  <path d="M 242 268 L 242 243" fill="none" stroke="#1F2937" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowInk)"/>
+
+  <!-- Audio Projector -->
+  <rect x="102" y="195" width="264" height="44" rx="7" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.35"/>
+  <text x="234.0" y="213.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="12" fill="#111827">Audio Projector (proj₁, proj₂)</text>
+  <text x="234.0" y="229.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-size="9.3" fill="#4B5563">1024-dim acoustic token projection</text>
+  <rect x="334" y="187" width="26" height="16" rx="8" fill="#7C3AED"/>
+  <text x="347.0" y="198" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-weight="700" font-size="9" fill="#FFFFFF">❄</text>
+
+  <!-- Loss / L2 Anchor Callout -->
+  <g transform="translate(410, 560)">
+    <rect x="0" y="0" width="302" height="72" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4" stroke-dasharray="4 2.5"/>
+    <text x="151" y="19" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="11" fill="#92400E">★ 18-Layer Audio-Tower LN-Only Adaptation</text>
+    <text x="151" y="40" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-weight="700" font-size="11.5" fill="#111827">L = L_CE + λ · ‖af − af₀‖₂²  (λ=2.0)</text>
+    <text x="151" y="59" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-size="9.5" fill="#78350F">66,304 params (132 KB) · ~8s · 0% speaker drift</text>
+  </g>
+  <path d="M 410 596 L 390 596 L 390 391 L 378 391" fill="none" stroke="#D97706" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3.5" marker-end="url(#arrowAmber)"/>
+
+  <!-- Local Feature Cache (h0, af0) -->
+  <g transform="translate(410, 646)">
+    <rect x="0" y="0" width="302" height="44" rx="7" fill="#F9FAFB" stroke="#9CA3AF" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <text x="151" y="19" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="11" fill="#374151">Local Feature Cache (0600)</text>
+    <text x="151" y="35" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-size="9.2" fill="#6B7280">Stores h₀, af₀ only (zero raw PCM)</text>
+  </g>
+  <path d="M 366 526 L 398 526 L 398 668 L 407 668" fill="none" stroke="#6B7280" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3.5" marker-end="url(#arrowInk)"/>
+
+  <!-- ======================================================================= -->
+  <!-- BRIDGE: af ∈ R^(T x 1024) FROM ENCODER TO BOTH RAG V5 AND DECODER       -->
+  <!-- ======================================================================= -->
+  <path d="M 366 217 L 414 217" fill="none" stroke="#1F2937" stroke-width="1.8"/>
+  <rect x="414" y="204" width="128" height="26" rx="13" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.3"/>
+  <text x="478" y="221" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-weight="700" font-size="10.5" fill="#5B21B6">af ∈ ℝ^(T × 1024)</text>
+
+  <!-- Direct acoustic path to Decoder Prompt Assembly -->
+  <path d="M 542 217 L 826 217 L 826 598 L 856 598" fill="none" stroke="#7C3AED" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowPurple)"/>
+  <!-- Branch down into Audio RAG V5 -->
+  <path d="M 478 230 L 478 256" fill="none" stroke="#16A34A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowMint)"/>
+
+  <!-- ======================================================================= -->
+  <!-- COLUMN 2 (MIDDLE): AUDIO RAG V5 (3-STAGE PURE-NUMPY RETRIEVAL)          -->
+  <!-- ======================================================================= -->
+  <rect x="410" y="260" width="402" height="278" rx="14" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5" filter="url(#softShadow)"/>
+
+  <!-- Stage 1: 3 Parallel Retrieval Sources (122px wide each, plenty of padding!) -->
+  <rect x="422" y="274" width="122" height="54" rx="7" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.35"/>
+  <text x="483.0" y="297.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="10.5" fill="#111827">Two-Tower v0.3</text>
+  <text x="483.0" y="313.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-size="8.4" fill="#4B5563">4/6/9 · Z-Score · Pull/Push</text>
+  <rect x="550" y="274" width="122" height="54" rx="7" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.35"/>
+  <text x="611.0" y="297.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="10.5" fill="#111827">Variable Acoustic RAG</text>
+  <text x="611.0" y="313.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-size="8.4" fill="#4B5563">Syllable Slice · K=3 K-Means</text>
+  <rect x="678" y="274" width="122" height="54" rx="7" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.35"/>
+  <text x="739.0" y="297.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="10.5" fill="#111827">Lexicon + Live Draft</text>
+  <text x="739.0" y="313.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-size="8.4" fill="#4B5563">App TF-IDF · Phonemes</text>
+
+  <!-- Converging arrows to Stage 2 -->
+  <path d="M 483 328 L 483 341 L 611 341 L 611 352" fill="none" stroke="#16A34A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowMint)"/>
+  <path d="M 611 328 L 611 352" fill="none" stroke="#16A34A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowMint)"/>
+  <path d="M 739 328 L 739 341 L 611 341 L 611 352" fill="none" stroke="#16A34A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowMint)"/>
+
+  <!-- Stage 2: Confirmed-Only Phonetic NMS -->
+  <rect x="428" y="356" width="366" height="46" rx="7" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.35"/>
+  <text x="611.0" y="375.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="11.5" fill="#111827">Confirmed-Only Phonetic NMS</text>
+  <text x="611.0" y="391.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-size="8.7" fill="#4B5563">sim ≥ 0.70 suppresses unconfirmed distractors (Superbase → Supabase)</text>
+  <path d="M 611 402 L 611 424" fill="none" stroke="#16A34A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowMint)"/>
+
+  <!-- Stage 3: Online Wide + FM Reranker -->
+  <rect x="428" y="428" width="366" height="46" rx="7" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.35"/>
+  <text x="611.0" y="447.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="11.5" fill="#111827">Online Wide + FM · Auto rank_w</text>
+  <text x="611.0" y="463.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-size="8.7" fill="#4B5563">(app × term, ctx × term, lang × term) online-learned ranking</text>
+  <path d="M 611 474 L 611 490" fill="none" stroke="#16A34A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowMint)"/>
+
+  <!-- Output pill of Audio RAG V5 -->
+  <rect x="491" y="492" width="240" height="28" rx="14" fill="#14532D"/>
+  <text x="611" y="510" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-weight="700" font-size="10.5" fill="#FFFFFF">vocab ≤ 8 · audio_hits (Post-Rescue)</text>
+
+  <!-- Arrow from Audio RAG V5 output -> Decoder Prompt Assembly -->
+  <path d="M 731 506 L 838 506 L 838 614 L 856 614" fill="none" stroke="#16A34A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowMint)"/>
+
+  <!-- ======================================================================= -->
+  <!-- COLUMN 3 (RIGHT): 28x FROZEN LLM DECODER (BOTTOM -> TOP) & OUTPUT       -->
+  <!-- ======================================================================= -->
+
+  <!-- Bottom: 1-Pass Prompt Assembly -->
+  <rect x="860" y="582" width="272" height="48" rx="7" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.35"/>
+  <text x="996.0" y="602.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="12" fill="#111827">1-Pass Prompt Assembly</text>
+  <text x="996.0" y="618.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-size="8.9" fill="#4B5563">mode=clean | style=casual | vocab=… | ctx=…</text>
+  <path d="M 996 582 L 996 554" fill="none" stroke="#1F2937" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowInk)"/>
+
+  <!-- 28x Frozen LLM Decoder Grey Stack Box -->
+  <rect x="852" y="352" width="288" height="200" rx="14" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.3" filter="url(#softShadow)"/>
+
+  <!-- 28x label on right of stack -->
+  <text x="1164" y="448" text-anchor="middle" font-family="'Georgia', 'Times New Roman', 'AppleMyungjo', serif" font-weight="700" font-size="18" fill="#111827">28×</text>
+  <text x="1164" y="464" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="8.2" fill="#6B7280">Frozen LLM</text>
+
+  <!-- Inside 28x Decoder Stack (Bottom -> Top) -->
+  <path d="M 996 542 L 874 542 L 874 475 L 890 475" fill="none" stroke="#6B7280" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#arrowInk)"/>
+  <rect x="896" y="502" width="214" height="32" rx="7" fill="#DCEBFA" stroke="#3B82F6" stroke-width="1.35"/>
+  <text x="1003.0" y="522.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="11.5" fill="#111827">Causal Self-Attention</text>
+  <rect x="1078" y="494" width="26" height="16" rx="8" fill="#3B82F6"/>
+  <text x="1091.0" y="505" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-weight="700" font-size="9" fill="#FFFFFF">❄</text>
+  <path d="M 1003 502 L 1003 491" fill="none" stroke="#1F2937" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowInk)"/>
+  <rect x="896" y="461" width="214" height="28" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.35"/>
+  <text x="1003.0" y="479.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="11.2" fill="#111827">Add &amp; RMSNorm</text>
+
+  <path d="M 1003 461 L 1003 446" fill="none" stroke="#1F2937" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowInk)"/>
+
+  <path d="M 1003 453 L 874 453 L 874 380 L 890 380" fill="none" stroke="#6B7280" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#arrowInk)"/>
+  <rect x="896" y="410" width="214" height="32" rx="7" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.35"/>
+  <text x="1003.0" y="430.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="11.5" fill="#111827">SwiGLU Feed-Forward</text>
+  <rect x="1078" y="402" width="26" height="16" rx="8" fill="#0284C7"/>
+  <text x="1091.0" y="413" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-weight="700" font-size="9" fill="#FFFFFF">❄</text>
+  <path d="M 1003 410 L 1003 399" fill="none" stroke="#1F2937" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowInk)"/>
+  <rect x="896" y="366" width="214" height="28" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.35"/>
+  <text x="1003.0" y="384.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="11.2" fill="#111827">Add &amp; RMSNorm</text>
+
+  <!-- Arrow 28x Decoder -> Linear & Softmax -->
+  <path d="M 996 352 L 996 328" fill="none" stroke="#1F2937" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowInk)"/>
+
+  <!-- Linear & Softmax -->
+  <rect x="860" y="280" width="272" height="44" rx="7" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.35"/>
+  <text x="996.0" y="298.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="12" fill="#111827">Linear &amp; Softmax + Post-Rescue</text>
+  <text x="996.0" y="314.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-size="8.9" fill="#4B5563">8-bit MLX (~158ms) · Audio-Phonetic Rescue</text>
+  <path d="M 996 280 L 996 258" fill="none" stroke="#1F2937" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowInk)"/>
+
+  <!-- Origin-Anchored Injection -->
+  <rect x="860" y="210" width="272" height="44" rx="7" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.5"/>
+  <text x="996.0" y="228.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="12" fill="#111827">Origin-Anchored Injection</text>
+  <text x="996.0" y="244.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-size="8.9" fill="#4B5563">OriginTargetAnchor · Nested AX / Clipboard</text>
+  <path d="M 996 210 L 996 190" fill="none" stroke="#1F2937" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowInk)"/>
+
+  <!-- Final Output Pill (well below column header y=142) -->
+  <rect x="893" y="160" width="206" height="26" rx="13" fill="#111827"/>
+  <text x="996" y="177" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="11" fill="#FFFFFF">✓ Clean Text at Cursor</text>
+
+  <!-- ======================================================================= -->
+  <!-- BOTTOM ROW: SILENT POST-EDIT FEEDBACK & JOINT CO-ADAPTATION LOOP        -->
+  <!-- ======================================================================= -->
+  <rect x="40" y="724" width="1140" height="106" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.4"/>
+  <text x="60" y="746" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-weight="700" font-size="10.5" letter-spacing="0.4" fill="#9A3412">↻ Silent Post-Edit Learning &amp; Joint Co-Adaptation Loop</text>
+
+  <!-- 4 Feedback Boxes (Right -> Left flow) -->
+  <rect x="900" y="760" width="258" height="52" rx="7" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.35"/>
+  <text x="1029.0" y="782.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="11.5" fill="#111827">Post-Edit Watcher</text>
+  <text x="1029.0" y="798.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-size="9.2" fill="#4B5563">20s · 25s PCM · Nested AX</text>
+  <rect x="620" y="760" width="250" height="52" rx="7" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.35"/>
+  <text x="745.0" y="782.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="11.5" fill="#111827">Anti-Poisoning Classifier</text>
+  <text x="745.0" y="798.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-size="9.2" fill="#4B5563">Typos vs. Thought-Change Filter</text>
+  <rect x="342" y="760" width="248" height="52" rx="7" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.35"/>
+  <text x="466.0" y="782.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="11.5" fill="#111827">Instant Memory Update (&lt;1ms)</text>
+  <text x="466.0" y="798.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-size="9.2" fill="#4B5563">Pull/Push · Var RAG · FM/rank_w</text>
+  <rect x="60" y="760" width="252" height="52" rx="7" fill="#FDE68A" stroke="#D97706" stroke-width="1.6"/>
+  <text x="186.0" y="782.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="11.5" fill="#111827">Background Co-Adaptation (~8s)</text>
+  <text x="186.0" y="798.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif" font-size="9.0" fill="#4B5563">Train LN → af' → K=3 Merge · Self-Verify</text>
+
+  <path d="M 900 786 L 873 786" fill="none" stroke="#EA580C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowOrange)"/>
+  <path d="M 620 786 L 593 786" fill="none" stroke="#EA580C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowOrange)"/>
+  <path d="M 342 786 L 315 786" fill="none" stroke="#D97706" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowAmber)"/>
+
+  <!-- Feedback entry arrow from Cursor Injection down right margin into Post-Edit Watcher -->
+  <path d="M 1132 232 L 1196 232 L 1196 786 L 1161 786" fill="none" stroke="#EA580C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3.5" marker-end="url(#arrowOrange)"/>
+
+  <!-- Feedback return 1: Instant Memory Update -> Audio RAG V5 -->
+  <path d="M 466 760 L 466 708 L 786 708 L 786 542" fill="none" stroke="#16A34A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3.5" marker-end="url(#arrowMint)"/>
+
+  <!-- Feedback return 2: Background Co-Adaptation -> 18x Audio-Tower LN (clean left rail x=18) -->
+  <path d="M 60 786 L 18 786 L 18 332 L 90 332" fill="none" stroke="#D97706" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3.5" marker-end="url(#arrowAmber)"/>
+
+  <!-- Academic Paper Caption (2 crisp centered lines) -->
+  <text x="610" y="856" text-anchor="middle" font-family="'Georgia', 'Times New Roman', 'AppleMyungjo', serif" font-size="11.8" fill="#374151">Figure 1: The Idiolect architecture. Keeping the 28-layer LLM Decoder 100% frozen preserves multilingual code-switching,</text>
+  <text x="610" y="875" text-anchor="middle" font-family="'Georgia', 'Times New Roman', 'AppleMyungjo', serif" font-size="11.8" fill="#374151">while 18-layer Audio-Tower LayerNorm-Only adaptation (132 KB) and Pure-NumPy Audio RAG V5 (&lt;1ms) co-adapt silently from post-edits.</text>
+  <text x="610" y="902" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#9CA3AF">Idiolect v0.5.0 · github.com/CREE1116/idiolect · huggingface.co/lCREEl/idiolect-asr-0.6b-global-v0.6-8bit</text>
+</svg>

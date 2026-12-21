@@ -1,0 +1,11 @@
+[package]
+name = "idiolect-core"
+version = "0.1.0"
+edition = "2021"
+description = "Ultra-lightweight local-first personalization, code-switching, self-repair polish, and anti-poisoning learning engine for Idiolect."
+
+[lib]
+name = "idiolect_core"
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]

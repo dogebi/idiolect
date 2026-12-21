@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>공식 기술 문서 — Idiolect (개인어)</title>
+  <meta name="description" content="Idiolect v0.6 Zero-Python 네이티브 C++20 MLX + Rust 아키텍처, 이중 LoRA, 유휴 시간 자동 학습(Personal LoRA r=4), 선택형 한국어 BART GEC 및 실측 벤치마크 공식 기술 문서." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Idiolect (개인어)" />
+  <meta property="og:title" content="공식 기술 문서 — Idiolect (개인어)" />
+  <meta property="og:description" content="Zero-Python C++20 MLX · 외부 크레이트 0개 Rust 하네스 · 유휴 시간 자동 학습(Personal LoRA r=4) · 공식 벤치마크 명세." />
+  <meta property="og:url" content="https://cree1116.github.io/idiolect/docs/" />
+  <meta property="og:image" content="https://cree1116.github.io/idiolect/assets/readme/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="공식 기술 문서 — Idiolect (개인어)" />
+  <meta name="twitter:description" content="28층 LLM 디코더 동결 · 18층 Audio-Tower LayerNorm 공동 적응 · Audio RAG V5 아키텍처 명세." />
+  <meta name="twitter:image" content="https://cree1116.github.io/idiolect/assets/readme/og-cover.png" />
+  <link rel="canonical" href="https://cree1116.github.io/idiolect/docs/" />
+  <link rel="icon" type="image/svg+xml" href="../assets/AppIcon.svg" />
+  <link rel="stylesheet" href="../styles.css?v=12" />
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="../" class="brand">
+        <svg class="brand-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="26" height="26" aria-hidden="true">
+          <rect width="1024" height="1024" rx="224" fill="#F6F3EC"/>
+          <g stroke="#141413" stroke-width="38" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M372 368 C274 392 230 472 236 556 C242 626 292 660 344 650 L376 590 Z" fill="#141413"/>
+            <path d="M652 368 C750 392 794 472 788 556 C782 626 732 660 680 650 L648 590 Z" fill="#141413"/>
+            <rect x="336" y="296" width="352" height="434" rx="176" ry="196" fill="#F6F3EC"/>
+          </g>
+          <rect x="412" y="468" width="40" height="78" rx="20" fill="#141413"/>
+          <rect x="572" y="468" width="40" height="78" rx="20" fill="#141413"/>
+          <ellipse cx="512" cy="601" rx="38" ry="25" fill="#141413"/>
+          <line x1="512" y1="622" x2="512" y2="662" stroke="#141413" stroke-width="24" stroke-linecap="round"/>
+        </svg>
+        <span>Idiolect Docs</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../">홈</a>
+        <a href="#getting-started">설치</a>
+        <a href="#architecture">아키텍처 (Fig. 1)</a>
+        <a href="#benchmark">벤치마크</a>
+        <a href="#adaptation">공동 적응</a>
+        <a href="https://github.com/CREE1116/idiolect" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <h4>목차</h4>
+      <a href="#getting-started">1. 설치 및 권한 설정</a>
+      <a href="#architecture">2. 전체 아키텍처 (Figure 1)</a>
+      <a href="#benchmark">3. 순정 ASR / Handy 비교 벤치마크</a>
+      <a href="#pipeline">4. End-to-End 실시간 파이프라인</a>
+      <a href="#adaptation">5. Wake → Dream 개인화 (Figure 2)</a>
+      <a href="#ablation">6. 에블레이션 스터디 (왜 필요한가?)</a>
+      <a href="#hardware">7. 오디오 · 프라이버시 · 업데이트</a>
+      <a href="#training">8. 직접 파인튜닝 &amp; 개발</a>
+      <a href="#changelog">9. 릴리즈 노트 (v0.6+)</a>
+    </aside>
+
+    <article class="docs-content">
+      <h2 id="getting-started">1. 설치 및 권한 설정</h2>
+      <p><strong>요구 사항</strong>: macOS 15 (Sequoia) 이상 · Apple Silicon (M1/M2/M3/M4)</p>
+
+      <h3>macOS 패키지 (.dmg) 직접 다운로드 (권장)</h3>
+      <p>
+        <a href="https://github.com/CREE1116/idiolect/releases/latest/download/Idiolect-macos-arm64.dmg"><strong>Idiolect-macos-arm64.dmg 다운로드</strong></a> 후
+        <code>Idiolect.app</code>을 <code>Applications</code> 폴더로 드래그하세요.
+      </p>
+      <p>미공증(ad-hoc) 빌드이므로 첫 실행 시 macOS 보안 경고가 뜨면 앱을 <strong>우클릭 → 열기</strong>하거나 아래 명령을 한 번 실행하세요.</p>
+      <pre><code>xattr -cr /Applications/Idiolect.app</code></pre>
+
+      <h3>Homebrew Cask 설치 (개발자용)</h3>
+      <pre><code>brew tap CREE1116/idiolect https://github.com/CREE1116/idiolect
+brew install --cask idiolect</code></pre>
+
+      <h3>최초 실행 시 필요한 macOS 권한</h3>
+      <ul>
+        <li><strong>손쉬운 사용 (Accessibility)</strong>: 외부 앱에서 Push-to-Talk 단축키 감지, 커서 자동 입력, 사후 수정 감지에 필요합니다.</li>
+        <li><strong>마이크</strong>: 단축키를 누르고 있는 동안에만 내장 마이크에서 음성을 수음합니다.</li>
+        <li><strong>온디바이스 음성 인식</strong>: 0MB 기본 모드 및 하이브리드 실시간 자막 표시에 사용됩니다.</li>
+        <li><strong>시스템 오디오 녹음 전용 (선택)</strong>: 내장 스피커로 유튜브·음악을 틀어둔 채 실시간 에코 제거(AEC)를 쓸 때만 필요합니다. 화면 녹화 권한은 필요하지 않습니다.</li>
+      </ul>
+
+      <h2 id="architecture">2. 전체 아키텍처 (Figure 1)</h2>
+      <p>
+        Idiolect는 <strong>Python 런타임 0% 단일 프로세스(16 MB)</strong> 안에서
+        <strong>외부 크레이트 0개 Rust 개인화 하네스(<code>crates/idiolect-core</code>, <code>1.18ms</code>)</strong>와
+        <strong>C++20 MLX Metal GPU 엔진(<code>libidiolect_mlx.dylib</code>, <code>425 KB</code>)</strong>을 직접 결합합니다.
+        MLX 추론 경로는 사후 문자열 치환(<code>Post-Rescue</code>) 없이 순수 신경망으로만 디코딩하며,
+        유휴 시간 3단계 드리밍으로 <strong>18층 인코더 LayerNorm(<code>137 KB</code>)</strong>과
+        <strong>상위 10층 디코더 Personal LoRA(<code>646 KB</code>, <code>r=4</code>)</strong>를 함께 적응시킵니다.
+      </p>
+
+      <img class="doc-diagram" src="../assets/readme/architecture-figure-ko.svg" alt="Idiolect 전체 아키텍처 구조도 (Figure 1)" />
+      <p style="font-size: 0.88rem; color: var(--faint); margin-top: -8px;">
+        원본 벡터 다운로드: <a href="../assets/readme/architecture-figure-ko.svg" target="_blank">한국어 SVG ↗</a> · <a href="../assets/readme/architecture-figure.svg" target="_blank">English SVG ↗</a>
+      </p>
+
+      <h2 id="benchmark">3. 순정 ASR / Handy 정면 벤치마크</h2>
+      <p>
+        일반적인 음성 입력기는 <strong>순정 ASR(음성→문자)</strong> 뒤에 <strong>별도 LLM(문자→정제)</strong>을 붙이는 2-Stage 구조를 쓰거나,
+        고정 가중치 Whisper 모델을 그대로 실행합니다. Idiolect는 <code>Qwen3-ASR-0.6B</code>를 한국어·영어·일본어·중국어 4개 언어 받아쓰기에 맞춰
+        <strong>1-Pass로 파인튜닝</strong>한 <a href="https://huggingface.co/lCREEl/idiolect-asr-0.6b-global-v0.8-8bit" target="_blank" rel="noreferrer"><strong>Idiolect-ASR 0.6B Global (v0.8, 8-bit MLX) ↗</strong></a>와
+        <strong>Zero-Python Rust 개인화 하네스 · Wake → Dream 이중 적응</strong>을 결합해 단일 추론으로 정제된 문장을 출력합니다.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>평가 지표 (<code>bench/run.py</code> 실측)</th>
+            <th>Handy (<code>Whisper-v3-Turbo</code>, 1.61GB)</th>
+            <th>Idiolect 기존 (<code>QwenV06Routed</code>)</th>
+            <th><strong>Idiolect V5 + 공동 적응 (0.96GB)</strong></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>구어체 정리 (<code>clean.mer</code>)</strong></td>
+            <td><code>0.4141</code> (추임새 <code>41.7%</code>)</td>
+            <td><code>0.2929</code></td>
+            <td><strong><code>0.0909</code> (추임새 <code>0%</code>, Handy 대비 -78%)</strong></td>
+          </tr>
+          <tr>
+            <td><strong>한영 영문 재현 (<code>mix.latin_term_recall</code>)</strong></td>
+            <td><code>6.5%</code> (공개 <code>8.0%</code>)</td>
+            <td><code>67.7%</code> (공개 <code>80.0%</code>)</td>
+            <td><strong><code>83.9%</code> (공개 <code>84.0%</code>, 10.5–13배)</strong></td>
+          </tr>
+          <tr>
+            <td><strong>전문용어 오류율 (<code>term.b_wer</code>)</strong></td>
+            <td><code>0.9355</code> (공개 <code>0.7174</code>)</td>
+            <td><code>0.3226</code> (공개 <code>0.1957</code>)</td>
+            <td><strong><code>0.1613</code> (공개 <code>0.1739</code>, -83%)</strong></td>
+          </tr>
+          <tr>
+            <td><strong>수정 후 재현율 (<code>learn.recall_post</code>)</strong></td>
+            <td><code>6.3%</code> <em>(학습 불가)</em></td>
+            <td><code>75.0%</code></td>
+            <td><strong><code>87.5%</code></strong></td>
+          </tr>
+          <tr>
+            <td><strong>발음 적응 (<code>pron_k30</code> 유성 22문장 CER)</strong></td>
+            <td><code>0.0627</code> <em>(고정)</em></td>
+            <td><code>0.0627</code></td>
+            <td><strong><code>0.0396</code> (-36.8%, 타 화자 회귀 0%)</strong></td>
+          </tr>
+          <tr>
+            <td><strong>추론 지연 시간 (<code>p50_ms</code>)</strong></td>
+            <td><code>545.4ms</code> (공개 <code>610.8ms</code>)</td>
+            <td><code>133.4ms</code> (공개 <code>166.2ms</code>)</td>
+            <td><strong><code>158.0ms</code> (공개 <code>195.2ms</code>, 3.1–3.5배 빠름)</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="docs-callout">
+        <strong>0 MB 기본 모드도 함께 제공합니다.</strong> MLX 모델(<code>~960 MB</code>)을 내려받지 않아도 macOS 내장 Apple 온디바이스 음성 인식 + <code>&lt;1ms</code> Rust 정제 코어만으로 즉시 사용할 수 있습니다.
+      </div>
+
+      <h2 id="pipeline">4. End-to-End 실시간 파이프라인</h2>
+      <p>오른쪽 <code>Option</code> 키를 눌렀다 떼는 순간부터 커서에 최종 문장이 입력되기까지 모든 단계가 100% 맥 내부에서 실행됩니다.</p>
+
+      <img class="doc-diagram" src="../assets/readme/pipeline-diagram-ko.svg" alt="Idiolect 100% 온디바이스 실시간 음성 파이프라인" />
+
+      <table>
+        <thead>
+          <tr>
+            <th>단계</th>
+            <th>컴포넌트</th>
+            <th>역할 및 지연시간</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. 오디오 수음</strong></td>
+            <td>Swift · CoreAudio HAL</td>
+            <td><code>AudioDeviceCreateIOProcIDWithBlock</code>으로 내장 마이크만 직접 수음 (블루투스 A2DP 스테레오 보호, <code>250ms</code> 프리롤)</td>
+          </tr>
+          <tr>
+            <td><strong>2. 실시간 DSP</strong></td>
+            <td>Rust · <code>aec.rs</code> + <code>denoise.rs</code> + <code>cadence.rs</code></td>
+            <td>스피커 에코 제거(AEC) + <strong>자동 감지 배경 소음 억제</strong>(조용한 방 무손실 바이패스, 소음 시 80Hz HPF + Wiener) + 긴 침묵 압축 (<code>&lt;0.3ms</code>)</td>
+          </tr>
+          <tr>
+            <td><strong>3. 개인화 음향 인코딩</strong></td>
+            <td>C++20 MLX · <code>libidiolect_mlx.dylib</code></td>
+            <td>Whisper 128-Mel → 3× Conv2d(<code>h0 [T, 896]</code>) → <strong>개인화 18층 인코더 LayerNorm(<code>137 KB</code>)</strong> → 정렬된 음향 특징 <code>af [T, 1024]</code></td>
+          </tr>
+          <tr>
+            <td><strong>4. 음향 힌트 검색</strong></td>
+            <td>Rust · <code>crates/idiolect-core</code></td>
+            <td>전체 단어장 풀(최대 120개)을 <code>Two-Tower v0.3</code>(멀티스케일 4/6/9 + Pull/Push) · <code>AcousticRAG</code>(Zero Hard-Drop <code>K=3</code> K-Means) · <code>OnlineFM</code>으로 조회해 상위 <code>vocab=</code> 4개 선별 (<code>1.185ms</code>)</td>
+          </tr>
+          <tr>
+            <td><strong>5. 순수 신경망 디코딩</strong></td>
+            <td>C++20 MLX · <code>Idiolect-ASR v0.8 (8-bit)</code></td>
+            <td>하위 0~17층 동결 + 상위 18~27층 <strong>이중 LoRA 가산 슬롯</strong>(<code>verbatim_lora &lt;5ms</code> + <code>personal_lora 646KB</code>)으로 직접 출력 (<code>~80–95ms</code>, 사후 <code>Post-Rescue</code> 치환 없음). 선택형 한국어 BART GEC(<code>~28ms</code>)는 영문·코드 토큰 불변 가드레일 아래에서만 적용</td>
+          </tr>
+          <tr>
+            <td><strong>6. 커서 안전 입력</strong></td>
+            <td>Swift · <code>OriginTargetAnchor</code></td>
+            <td>1순위 AX 직접 주입 / 2순위 멀티-UTI 클립보드 백업·복원으로 원래 앱의 커서 위치에 정확히 입력</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="adaptation">5. Wake → Dream 개인화 루프 (실시간 vs 드리밍)</h2>
+      <p>
+        Idiolect의 개인화는 <strong>“지금 당장 고친 단어를 다음 문장에 바로 쓰는 실시간 기억(Wake)”</strong>과,
+        <strong>“Mac이 쉬는 빈 시간에 기억을 정리하고 모델 가중치 자체에 녹여내는 드리밍(Dream)”</strong> 2단계 루프로 돌아갑니다.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>구분</th>
+            <th>실시간 반영 (Wake Phase)</th>
+            <th>빈 시간 드리밍 (Dream Phase)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>언제 실행되나?</strong></td>
+            <td>사용자가 오타를 고친 직후 <strong>즉시 (<code>&lt;2ms</code>)</strong></td>
+            <td>Mac 유휴 5분↑(또는 충전 3분↑) &amp; 미반영 교정 3건↑<br /><em>(받아쓰기 단축키 시 <code>&lt;200ms</code> 즉시 중단·양보)</em></td>
+          </tr>
+          <tr>
+            <td><strong>무엇을 바꾸나?</strong></td>
+            <td><strong>Rust 외부 메모리</strong> (<code>rust_harness_state.bin</code>) + 단어장</td>
+            <td>① Rust 메모리 <strong>프루닝·재클러스터링</strong> + ② <strong>신경망 가중치</strong> (인코더 LN + 디코더 LoRA)</td>
+          </tr>
+          <tr>
+            <td><strong>구체적 동작</strong></td>
+            <td>
+              • <code>Two-Tower</code> Empirical Bayes <strong>Pull</strong> / Contrastive <strong>Push</strong><br />
+              • <code>AcousticRAG</code> <strong>Zero Hard-Drop <code>K=3</code></strong> 온라인 K-Means<br />
+              • <code>OnlineFM</code> 앱·언어·맥락 1-step 갱신<br />
+              • <code>h0.f16</code> + <code>af.f16</code> 경량 특징 링버퍼 저장 (원본 음성 0%)
+            </td>
+            <td>
+              • <strong>Stage 1 (Rust, <code>&lt;2ms</code>)</strong>: 가중치 감쇠(<code>×0.95</code>) · 저가중치 노이즈 <strong>프루닝</strong>(확정어 <code>confirm≥2</code> 보호) · 전역 <code>K=3</code> <strong>클러스터링</strong> · 탄성 음소 보정(<code>+0.04</code>)<br />
+              • <strong>Stage 2A (C++ MLX, <code>~3.0s</code>)</strong>: <strong>18층 인코더 LN (<code>137 KB</code>)</strong> — 발음·억양·마이크 톤 정렬 (<code>L2 Anchor λ=2.0</code>)<br />
+              • <strong>Stage 2B (C++ MLX, <code>~1.3s</code>)</strong>: <strong>상위 10층 디코더 Personal LoRA (<code>646 KB</code>, <code>r=4</code>)</strong> — 고유명사·표기·말투 흡수 (60:40 리플레이)
+            </td>
+          </tr>
+          <tr>
+            <td><strong>안전장치</strong></td>
+            <td><code>learning.rs</code> Anti-Poisoning(<code>화요일→목요일</code> 기각) + <code>lastPreGecText</code> GEC 원복 감지</td>
+            <td><strong>Keep / Discard 검증 게이트</strong>(교정 손실 개선 &amp; 앵커 회귀 <code>≤+0.05</code> 통과 시에만 원자적 커밋, 미통과 시 자동 롤백)</td>
+          </tr>
+          <tr>
+            <td><strong>왜 둘 다 필요한가?</strong></td>
+            <td>단어 하나 고치자마자 <strong>다음 문장부터</strong> 바로 맞추기 위해</td>
+            <td>장기 노이즈를 청소하고, 힌트 없이도 <strong>내 발음·표기·말투 자체</strong>를 모델이 직접 이해하게 만들기 위해</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <img class="doc-diagram" src="../assets/readme/dreaming-loop-ko.svg" alt="Wake to Dream 3단계 온디바이스 개인화 방법론 (Figure 2)" />
+      <p style="font-size: 0.88rem; color: var(--faint); margin-top: -8px;">
+        원본 벡터 다운로드: <a href="../assets/readme/dreaming-loop-ko.svg" target="_blank">Figure 2 한국어 SVG ↗</a>
+      </p>
+
+      <h3>Wake Phase · 실시간 수정 감지 &amp; 즉시 기억 (<code>&lt;2ms</code>)</h3>
+      <ul>
+        <li><strong>PostEditWatcher &amp; Anti-Poisoning</strong>: 주입 후 20초간 <code>120ms</code> 주기로 입력창을 관찰하며(Electron/Lexical/ProseMirror 2단계 AX 탐색), <code>learning.rs</code>가 음소·자모 유사도로 오타 교정과 단순 내용 변경(<code>화요일 → 목요일</code>)을 분리합니다. 한국어 GEC 보정을 사용자가 원복한 경우(<code>lastPreGecText</code>)에도 ASR 오학습을 자동 차단합니다.</li>
+        <li><strong>Two-Tower Pull / Push + Zero Hard-Drop <code>K=3</code> K-Means</strong>: 교정 즉시 정답 단어는 관측 횟수 기반 Empirical Bayes Pull로 당기고 오인식 단어는 Contrastive Push로 밀어내며, 가변 음절 슬라이싱으로 단어당 최대 <code>K=3</code>개 서브 발음 클러스터를 유지합니다.</li>
+        <li><strong>경량 특징 링버퍼 (원본 WAV 0%)</strong>: 단일 패스(<code>idiolect_mlx_encode_audio_with_h0</code>)로 추출한 <code>h0.f16</code>(<code>[T, 896]</code>)와 <code>af.f16</code>(<code>[T, 1024]</code>)만 최대 120건 저장하며, 확정 교정 시 최근 90초 내 미확정 앵커를 자동 제거해 앵커 오염을 방지합니다.</li>
+      </ul>
+
+      <h3>Dream Phase · 빈 시간 3단계 정리 &amp; 이중 신경망 흡수</h3>
+      <ul>
+        <li><strong>Stage 1 · Rust 프루닝 &amp; 클러스터링 (<code>&lt;2ms</code>)</strong>: 오래된 클러스터 가중치 감쇠(<code>0.95</code>), 저가중치 노이즈 프루닝(확정어 <code>confirm ≥ 2</code> 보호), 전역 <code>K=3</code> K-Means 재클러스터링, 표준 음소 탄성 앵커 보정(<code>+0.04</code>).</li>
+        <li><strong>Stage 2A · C++20 MLX 18층 인코더 LayerNorm (<code>137 KB</code>, <code>~3.0초</code>)</strong>: 발음·억양·마이크 톤 정렬을 위해 <code>h0</code>에서 <code>audio_tower</code> 전체 18층 LN(<code>74</code>개 텐서)을 매번 베이스 가중치에서 시작해 L2 Anchor(<code>λ=2.0</code>, 실측 앵커 드리프트 <code>+0.0003</code>) + Keep/Discard 게이트로 학습합니다.</li>
+        <li><strong>Stage 2B · C++20 MLX 상위 10층 디코더 Personal LoRA (<code>646 KB</code>, <code>r=4</code>, <code>~1.3초</code>)</strong>: 하위 0~17 레이어는 동결·캐싱하고 상위 10층(<code>layers 18..27</code>, <code>q/v/o_proj</code>)만 <code>mx::value_and_grad</code> + AdamW 60:40 리플레이 + Keep/Discard 게이트로 학습하며, <code>verbatim_lora</code>(<code>&lt;5ms</code>)와 독립 가산 합성됩니다.</li>
+        <li><strong>즉시 양보 (Preemption)</strong>: C++ 학습 루프가 매 스텝마다 <code>std::atomic&lt;bool&gt;</code> 취소 플래그를 확인해 받아쓰기 시작 시 <code>&lt;200ms</code> 안에 즉시 중단하고 받아쓰기를 최우선 실행합니다.</li>
+      </ul>
+
+      <h3>네이티브 C++20 MLX · 이중 LoRA · 드리밍 실측 성능 (Apple Silicon)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>구성 요소</th>
+            <th>크기 / 메모리</th>
+            <th>실측 속도</th>
+            <th>핵심 특징</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>네이티브 MLX ASR (<code>v0.8 8-bit</code>)</strong></td>
+            <td><code>960 MB</code> (<code>425 KB</code> dylib)</td>
+            <td><strong><code>~61ms</code> 로드 · <code>~80–95ms</code> 추론</strong></td>
+            <td>Python 0%, <code>mlx_audio</code>와 100% 동일 출력, 순수 신경망 디코딩</td>
+          </tr>
+          <tr>
+            <td><strong>추임새 Clean ↔ Verbatim 핫스왑</strong></td>
+            <td><code>4.6 MB</code> (<code>r=8</code>, 4개국어)</td>
+            <td><strong><code>&lt; 5 ms</code></strong></td>
+            <td>베이스 모델 재로드 없이 스타일 슬롯 즉시 전환</td>
+          </tr>
+          <tr>
+            <td><strong>Rust 개인화 하네스</strong></td>
+            <td><code>6.06 MB</code> RSS (크레이트 0개)</td>
+            <td><strong><code>1.185ms</code> 검색</strong></td>
+            <td>Two-Tower v0.3 (Pull/Push) + Zero Hard-Drop K=3 K-Means + OnlineFM</td>
+          </tr>
+          <tr>
+            <td><strong>드리밍 · Stage 1 (Rust 프루닝 &amp; 클러스터링)</strong></td>
+            <td><code>rust_harness_state.bin</code></td>
+            <td><strong><code>&lt; 2 ms</code></strong></td>
+            <td>감쇠(<code>0.95</code>) · 노이즈 프루닝 · 전역 K=3 K-Means · 음소 앵커</td>
+          </tr>
+          <tr>
+            <td><strong>드리밍 · Stage 2A (인코더 18층 LN)</strong></td>
+            <td><code>137 KB</code> (<code>74</code>개 텐서)</td>
+            <td><strong><code>~3.0초</code> (12스텝 AdamW)</strong></td>
+            <td><code>h0</code> 기반 <code>value_and_grad</code> · L2 Anchor(<code>λ=2.0</code>, 드리프트 <code>+0.0003</code>)</td>
+          </tr>
+          <tr>
+            <td><strong>드리밍 · Stage 2B (디코더 상위 10층 LoRA)</strong></td>
+            <td><code>646 KB</code> (<code>layers 18..27</code>, <code>r=4</code>)</td>
+            <td><strong><code>~1.3초</code> (20스텝 AdamW)</strong></td>
+            <td><code>af</code> 기반 <code>value_and_grad</code> · 60:40 리플레이 · Keep/Discard 게이트 · <code>&lt;200ms</code> 양보</td>
+          </tr>
+          <tr>
+            <td><strong>선택형 한국어 BART GEC</strong></td>
+            <td><code>124 MB</code> (<code>kogrammar-distil</code>)</td>
+            <td><strong><code>~27–32 ms</code> / 문장</strong></td>
+            <td>영문·코드 토큰 보호 + 원복 감지 가드레일</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="ablation">6. 에블레이션 스터디 (왜 각각의 기술이 필요한가?)</h2>
+      <p>각 구성 요소를 껐을 때와 켰을 때의 실제 Apple Silicon 기기 실측 비교입니다.</p>
+
+      <h3>Ablation 1 · 음향 힌트(<code>vocab=</code>) &amp; Personal LoRA (MLX 순수 신경망, Post-Rescue 0%)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>구성 (Post-Rescue 완전 제거)</th>
+            <th>녹음 1</th>
+            <th>녹음 2</th>
+            <th>녹음 3</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Base (<code>vocab</code> 없음)</strong></td>
+            <td>슈퍼 베이스로 512메가바이트 배포할게요.</td>
+            <td>스파 베이스로 512메가바이트 배포할게요.</td>
+            <td>스파 베이스로 512MB 배포할게요.</td>
+          </tr>
+          <tr>
+            <td><strong>+ Rust 음향 힌트 (<code>vocab=Supabase</code>)</strong></td>
+            <td><strong><code>Supabase로 512MB 배포할게요.</code></strong></td>
+            <td><code>Supabase로 512MB 메모리 할게요.</code> <em>(배포 오인식)</em></td>
+            <td><strong><code>Supabase로 512MB 배포할게요.</code></strong></td>
+          </tr>
+          <tr>
+            <td><strong>+ Personal LoRA (<code>layers 18..27</code>)</strong></td>
+            <td><strong><code>supabase로 512MB 배포할게요</code></strong></td>
+            <td><strong><code>Supabase로 512MB 배포할게요</code></strong> <em>(배포까지 교정)</em></td>
+            <td><strong><code>Supabase로 512MB 배포할게요</code></strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Ablation 2 · 18층 인코더 LayerNorm + L2 Anchor (<code>λ=2.0</code>)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>구성</th>
+            <th>발음 적응 (<code>pron_k30</code> CER)</th>
+            <th>12스텝 교정 손실</th>
+            <th>정상 앵커 손실 변화</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>정적 베이스 인코더 (LN 미학습)</td>
+            <td><code>0.0627</code></td>
+            <td><code>0.4000</code></td>
+            <td><code>0.0038</code></td>
+          </tr>
+          <tr>
+            <td><strong>+ 18층 Audio-Tower LN (L2 Anchor <code>λ=2.0</code>)</strong></td>
+            <td><strong><code>0.0396</code> (-36.8%)</strong></td>
+            <td><strong><code>0.2867</code> (-28.3%, <code>3.07s</code>)</strong></td>
+            <td><strong><code>0.0041</code> (<code>+0.0003</code>)</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Ablation 3 · 디코더 상위 10층 LoRA + 60:40 앵커 리플레이 + <code>+0.05</code> 게이트</h3>
+      <ul>
+        <li><strong>70:30 믹스 + <code>lr=3e-4</code> + <code>+0.08</code> 게이트</strong>: 앵커 손실이 <code>0.0038 → 0.0780</code>까지 오르며 비-교정 문장(<code>헛수고였다.</code> → <code>헛수고였다!</code>)에 문장부호가 누출됨.</li>
+        <li><strong>상위 10층(<code>18..27</code>) + 60:40 리플레이 + <code>lr=1.2e-4</code> + <code>+0.05</code> 게이트</strong>: 하위 <code>0~17층</code> 동결·캐싱으로 <code>~1.3초</code>(<code>646 KB</code>) 고속 학습하며 앵커 회귀 시 자동 롤백.</li>
+      </ul>
+
+      <h3>Ablation 4 · Zero Hard-Drop <code>K=3</code> K-Means + 프루닝 + 탄성 음소 앵커</h3>
+      <ul>
+        <li>고정 아웃라이어 삭제(Hard-Drop)는 비표준 개인 발음을 영구 탈락시키고, 무제한 EMA는 장기 드리프트와 노이즈를 누적합니다.</li>
+        <li>단어당 <code>K=3</code> 서브 발음을 보존하면서 드리밍 시 감쇠(<code>×0.95</code>)·노이즈 프루닝(<code>&lt;0.25</code>, 확정어 <code>confirm ≥ 2</code> 보호)·탄성 음소 보정(<code>+0.08</code>/<code>+0.04</code>)을 <code>&lt;2ms</code> 만에 수행합니다.</li>
+      </ul>
+
+      <h3>Ablation 5 · 한국어 BART GEC 영문·코드 토큰 불변 + 원복 감지 가드레일</h3>
+      <ul>
+        <li>가드레일 없는 <code>kogrammar-distil</code>은 <code>supabase로 125GB 배포할게요.</code>를 <code>suppbase로 125GB 배포할게요.</code>로 손상시켰습니다.</li>
+        <li><code>latinTokens</code> 불변 가드레일로 영문·단위 손상을 0건으로 차단하고, 사용자가 GEC 이전 원문(<code>lastPreGecText</code>)으로 되돌리면 ASR 오학습을 자동 스킵합니다.</li>
+      </ul>
+
+      <h2 id="hardware">7. 오디오 · 프라이버시 · 자동 업데이트</h2>
+      <ul>
+        <li><strong>제로-컨피그 자동 소음 억제</strong>: 조용한 방에서는 원음을 건드리지 않고, 실내 소음(에어컨·팬·카페)이 감지될 때만 Rust DSP가 자동으로 개입합니다.</li>
+        <li><strong>블루투스 A2DP 스테레오 보호</strong>: <code>AVAudioEngine</code> / <code>AUVoiceIO</code> 대신 순수 CoreAudio HAL을 사용해 에어팟 등 블루투스 이어폰 음질이 모노(HFP)로 저하되지 않습니다.</li>
+        <li><strong>로컬 전용 저장소</strong>: 모든 개인화 데이터는 <code>~/Library/Application Support/Idiolect/idiolect.sqlite3</code>(권한 <code>0600</code>)에만 보관되며 외부 전송이 전혀 없습니다.</li>
+        <li><strong>GitHub Releases 자동 업데이트 확인</strong>: 앱 실행 시 GitHub Releases API에서 최신 태그를 조용히 확인하며, 새 버전이 있으면 홈 상단 배너와 설정 화면에서 원클릭 <code>.dmg</code> 다운로드를 제공합니다.</li>
+      </ul>
+
+      <h2 id="training">7. Idiolect-ASR 직접 파인튜닝 &amp; 개발</h2>
+      <p><code>training/idiolect-asr/</code>에 데이터셋 구축(양방향 단어장 대조 쌍 · 다중 한영 스위칭 · ITN · 오디오 증강)부터 8-bit MLX 내보내기까지 전체 스크립트가 포함되어 있습니다.</p>
+      <pre><code># 1. v0.3 학습 데이터셋 구축 (구조화 모드 제외, ITN + 연음 + 양방향 단어장)
+python training/idiolect-asr/1_build_dataset.py --scale v0.3
+
+# 2. 말속도/소음/뭉개짐 오디오 증강 포함 MLX SFT LoRA 학습
+python training/idiolect-asr/2_train_sft.py --scale v0.3 --epochs 2 --rank 8 --augment
+
+# 3. 미학습 103샘플 벤치마크 평가 + 8-bit MLX 양자화 내보내기
+python training/idiolect-asr/4_eval_and_export.py --scale v0.3 --bits 8</code></pre>
+
+      <h3>로컬 앱 빌드 및 테스트</h3>
+      <pre><code># Rust 코어 단위 테스트 (33개 — AEC, 자동 노이즈 억제, 자모 유사도, 정제 코어, Two-Tower/AcousticRAG/FM/Harness/Dreaming)
+cargo test --workspace
+
+# 네이티브 C++20 MLX dylib + Rust + Swift 6 릴리즈 빌드 및 .app / .dmg 패키징
+./scripts/build_native_mlx.sh
+./scripts/build_app.sh
+./scripts/build_dmg.sh
+
+# 통합 FFI & 네이티브 MLX 파이프라인 셀프 테스트 (9개)
+./dist/Idiolect.app/Contents/MacOS/IdiolectApp --self-test</code></pre>
+
+      <div class="docs-callout">
+        <strong>개발자 팁 · 재빌드 시 macOS 권한 유지하기:</strong>
+        기본 ad-hoc 서명(<code>-</code>)은 다시 빌드할 때마다 macOS 권한이 초기화됩니다.
+        <strong>키체인 접근 → 인증서 지원 → 인증서 생성</strong>에서 이름 <code>Idiolect Dev</code>, 유형 <strong>코드 서명</strong>으로 자체 인증서를 한 번 만들어 두면 <code>./scripts/build_app.sh</code>가 자동 감지해 이후 재빌드해도 권한이 유지됩니다.
+      </div>
+
+      <h2 id="changelog">9. 릴리즈 노트 (변경 이력)</h2>
+
+      <h3>v0.6.5 <small style="font-weight: 400; color: var(--faint);">(2026-12-15 · Latest)</small></h3>
+      <ul>
+        <li><strong>Zero-Python 네이티브 3단계 드리밍 완성</strong>: Rust 프루닝·전역 <code>K=3</code> 클러스터링(<code>&lt;2ms</code>) + C++20 MLX 18층 인코더 LN(<code>137 KB</code>, <code>~3.0s</code>, <code>L2 Anchor λ=2.0</code>) + 상위 10층 디코더 Personal LoRA(<code>646 KB</code>, <code>r=4</code>, <code>~1.3s</code>, 60:40 리플레이) + Keep/Discard 게이트 + <code>&lt;200ms</code> 즉시 양보 스케줄러를 통합했습니다.</li>
+        <li><strong>순수 신경망 디코딩 &amp; 전체 단어장 음향 검색</strong>: MLX 경로에서 Apple 초안 사전 필터와 사후 <code>Post-Rescue</code>를 제거해 최대 120개 단어장을 Rust 음향 하네스로 직접 조회합니다.</li>
+        <li><strong>한국어 BART GEC 보호 장치</strong>: 영문·코드 토큰 불변 가드레일과 GEC 원복 감지(<code>lastPreGecText</code>)를 추가했습니다.</li>
+      </ul>
+
+      <h3>v0.6.0-preview <small style="font-weight: 400; color: var(--faint);">(2026-12-14 · Prerelease)</small></h3>
+      <ul>
+        <li><strong>전용 다국어 모델 <code>Idiolect-ASR 0.6B Global (v0.8)</code> 출시</strong>: <code>v0.6</code> 기반 Warm-Start 고신뢰(High-SNR) 정밀 SFT(<code>26,743</code>건, 순수 <code>mode=clean</code> 집중)로 본인 녹음 <code>vocab=</code> Oracle TermRecall <code>71.0% → 77.4%</code>(MER <code>16.98%</code>), <code>Two-Tower v0.3</code> 제로샷 CopyRate <code>77.8% → 83.3%</code>(풀스택 <code>18/18</code> 100% 회수), <code>clean</code> MER <code>30.91% → 27.20%</code>, 오답 힌트 방어 <code>FP 0/12</code>, 반복 루프 <code>3건 → 0건</code> 달성 (<a href="https://huggingface.co/lCREEl/idiolect-asr-0.6b-global-v0.8-8bit" target="_blank" rel="noreferrer">Hugging Face ↗</a>)</li>
+        <li><strong>외부 크레이트 0개 Rust 네이티브 개인화 하네스 포팅 (<code>crates/idiolect-core</code>, 31 tests)</strong>: <code>two_tower.rs</code>(무압축 <code>.npz</code> 직접 로더), <code>acoustic_rag.rs</code>(Zero Hard-Drop <code>K=3</code> 온라인 K-means), <code>fm_reranker.rs</code>, <code>harness.rs</code>(Empirical Bayes Pull · Contrastive Push · Post-Rescue)를 순수 Rust + Swift FFI로 포팅해 Python+NumPy 대비 <code>.npz</code> 로드 <strong>4.1배</strong>(<code>1.22ms</code>), Post-Rescue <strong>53.7배</strong>(<code>0.038ms</code>), 프로세스 Peak RSS <strong>6.1배 절감</strong>(<code>37.0 MB → 6.06 MB</code>)을 달성했습니다.</li>
+        <li><strong>스튜디오 UI 전면 개편</strong>: <strong>문체 · 문장부호</strong> 전용 탭(<code>WritingStyleView</code>) 신설, HUD <strong>메뉴바만(Menu Bar Only)</strong> 모드 추가, 4개국어 단축키 라벨, 한국어 2글자 교정 학습 및 Lexical/ProseMirror 리치 에디터(Muse 등) 2단계 AX 앵커 탐색을 반영했습니다.</li>
+      </ul>
+
+      <h3>v0.5.0 <small style="font-weight: 400; color: var(--faint);">(2026-12-09)</small></h3>
+      <ul>
+        <li><strong>18층 Audio-Tower LayerNorm-Only 발음 적응 &amp; Joint Co-Adaptation</strong>: 28층 LLM 디코더를 100% 동결하고 <code>audio_tower</code> 18층 LayerNorm(<code>132 KB</code>, <code>~8초</code>)만 L2 Anchor(<code>λ=2.0</code>)와 함께 학습(유성 <code>pron_k30</code> CER <strong>-36.8%</strong>), 직후 <code>refine_from_history()</code>로 추천 시스템까지 자동 재정렬합니다.</li>
+        <li><strong>Audio RAG V5 &amp; 순수 NumPy 라이브러리 승격 (<code>packages/idiolect</code> v0.2.0)</strong>: Qwen Two-Tower(<code>0.71 MB</code>) + 1-Shot Accent EMA + Clean Acoustic RAG + Confirmed-Only Phonetic NMS(<code>≥0.70</code>) + Online Wide+FM Reranker를 통합해 Handy(<code>Whisper-v3-Turbo</code>) 대비 <code>clean.mer -78%</code>, 한영 영문 재현 <code>13배</code>, <code>3.5배</code> 빠른 지연(<code>158ms</code>)을 달성했습니다.</li>
+        <li><strong>Voice Wiki (2D 음향 지식 그래프) &amp; 실시간 학습 HUD</strong>: Obsidian 스타일 인터랙티브 2D 지식 그래프와 백링크 인스펙터, 클릭 즉시 잠금 및 노치 HUD 실시간 학습 진행률을 추가했습니다.</li>
+        <li><strong>Electron/Chromium 3-Tier AX 사후 수정 감지 &amp; Rust 정제 슬림화</strong>: 리치 에디터 수정 감지 정확도를 높이고 MLX 모드에서 Rust 텍스트 정제 휴리스틱을 바이패스합니다.</li>
+      </ul>
+
+      <h3>v0.4.0 <small style="font-weight: 400; color: var(--faint);">(2026-12-08)</small></h3>
+      <ul>
+        <li><strong>전용 다국어 모델 <code>Idiolect-ASR 0.6B Global (v0.6)</code> 출시</strong>: 총 <code>23,822</code>건(실제 육성 + Hard-Negative RAG + 2턴 문맥 + 구어체 스타일)으로 한국어 자연발화 <code>KsponSpeech</code> 오차 <strong>-44%</strong>(<code>0.1536</code>), 오답 힌트 방어 <code>91.7%</code>, 2턴 문맥(<code>ctx=</code>) <code>100%</code> 달성 및 추론 반복 안전장치 탑재 (<a href="https://huggingface.co/lCREEl/idiolect-asr-0.6b-global-v0.6-8bit" target="_blank" rel="noreferrer">Hugging Face ↗</a>)</li>
+        <li><strong>발음 RAG (시간축 NMS, <code>&lt;0.5ms</code>) &amp; 발음 맵(포커스 레이더)</strong>: 수정·정상 발화 모두에서 0.5초 발음 벡터를 외부 메모리에 축적해 앱·언어별 표기(<code>Docker</code> vs <code>도커</code> vs <code>ドッカー</code>)를 룰베이스 없이 자동 선택합니다.</li>
+        <li><strong>End-to-End 오디오+디코더 Personal LoRA (<code>r=4</code>)</strong>: 디코더(<code>4.5 MB</code>)와 함께 <code>audio_tower.layers[-2:] + proj1/2</code>(<code>228 KB</code>)까지 온디바이스 적응해 화자 고유 발음까지 학습합니다.</li>
+        <li><strong>스마트 오염 방지 &amp; Post-Edit Watcher 고도화</strong>: 토큰 LCS 다중 수정 분리, 공백 무시 발음 구제(<code>포스트 그레스 큐 엘 → PostgreSQL</code>), 120ms 폴링 및 8초 정상 발화(Implicit Positive) 자동 수집을 추가했습니다.</li>
+      </ul>
+
+      <h3>v0.3.1 <small style="font-weight: 400; color: var(--faint);">(2026-12-07)</small></h3>
+      <ul>
+        <li><strong>일본어·중국어 MLX 추론 &amp; LoRA 엔드투엔드 연결 수정</strong>: <code>Japanese</code>·<code>Chinese</code> 로케일이 추론과 Personal LoRA 수집 전 구간에 정확히 전달되도록 수정했습니다.</li>
+        <li><strong>Personal LoRA 확정 수정 전용 학습</strong>: 보류 후보(<code>pendingCandidate</code>)를 제외하고 <code>autoApplied</code>로 확정된 교정만 신경망 학습 큐에 전달합니다.</li>
+        <li><strong>200개 롤링 캡 자동 학습 정지 버그 해결</strong>: <code>last_trained_sample_id</code> 기반 추적으로 200개 상한 이후에도 신규 수정이 정상적으로 자동 재학습됩니다.</li>
+        <li><strong>Personal LoRA 파일 보안 강화</strong>: 디렉터리 <code>0700</code>, 샘플·어댑터 파일 <code>0600</code> 권한을 강제합니다.</li>
+      </ul>
+
+      <h3>v0.3.0 <small style="font-weight: 400; color: var(--faint);">(2026-12-07)</small></h3>
+      <ul>
+        <li><strong>전용 다국어 통합 모델 <code>Idiolect-ASR 0.6B Global (v0.5)</code> 출시</strong>: 실제 원어민 육성 <code>10,700</code>건(KsponSpeech, Zeroth, DisfluencySpeech, FLEURS, Common Voice 17.0, AISHELL-1) + 합성 <code>3,497</code>건(총 <code>14,197</code>건, LoRA <code>r=24</code>)으로 한국어·영어·일본어·중국어를 단일 8-bit <code>960 MB</code> 모델로 통합 (<a href="https://huggingface.co/lCREEl/idiolect-asr-0.6b-global-v0.5-8bit" target="_blank" rel="noreferrer">Hugging Face ↗</a>)</li>
+        <li><strong>4개 언어 네이티브 앱 UI (한국어 · English · 日本語 · 中文)</strong>: macOS 시스템 언어 자동 감지 및 설정에서 즉시 전환, 온보딩 언어 선택 및 4개 언어 보이스 캘리브레이션 지원</li>
+        <li><strong>전 언어 실제 육성 &amp; <code>vocab=</code> 벤치마크 대폭 개선</strong>: KO <code>-34%</code>, EN <code>-72%</code>, JA <code>-34%</code>, ZH <code>-42%</code> 오차 감소 및 4개 언어 <code>vocab=</code> 적중률 <code>90–100%</code></li>
+      </ul>
+
+      <h3>v0.2.0 <small style="font-weight: 400; color: var(--faint);">(2026-12-07)</small></h3>
+      <ul>
+        <li><strong>전용 모델 <code>Idiolect-ASR 0.6B (v0.3)</code> 출시</strong>: 양방향 단어장 언어 준수(영문 <code>80–100%</code> · 한글 <code>90%</code>), 다중 한영 스위칭(<code>100%</code>), 숫자·날짜·단위 ITN(<code>512MB</code>, <code>3시 30분</code>, <code>35%</code>), 1.15배속+16dB 소음 증강 학습 적용 (<a href="https://huggingface.co/lCREEl/idiolect-asr-0.6b-koen-v0.3-8bit" target="_blank" rel="noreferrer">Hugging Face ↗</a>)</li>
+        <li><strong>제로-컨피그 자동 배경 소음 억제 (Rust DSP)</strong>: 조용한 방(<code>&lt;-47dBFS</code>)은 원음 그대로 통과하고, 실내 소음이 감지될 때만 80Hz 하이패스 + 적응형 Wiener 억제를 자동으로 활성화합니다.</li>
+        <li><strong>Personal LoRA 자동 재적응</strong>: 베이스 모델이 업데이트되면 구버전 어댑터 충돌을 차단하고 기존 샘플로 새 모델에 맞춰 자동 재학습합니다.</li>
+        <li><strong>홈 &amp; 내 단어 UI 개편</strong>: 쓰다듬기에 반응하는 강아지 컴패니언, 스크롤 가능한 최근 입력 기록(복사 · 인라인 수정 학습), 단일 <code>내 단어</code> 리스트 통합, 불필요한 구조화 모드 및 되돌리기 버튼 제거.</li>
+        <li><strong>GitHub Releases 자동 업데이트 &amp; 신버전 변경 이력 표시</strong>: 새 버전 출시를 자동 감지하고, 업데이트 후 첫 실행 시 변경 이력을 홈 화면에 안내합니다.</li>
+        <li><strong>macOS <code>.dmg</code> 자동 빌드</strong>: GitHub Release마다 <code>Idiolect-macos-arm64.dmg</code>와 Homebrew Cask를 자동 갱신합니다.</li>
+      </ul>
+
+      <h3>v0.1.0 <small style="font-weight: 400; color: var(--faint);">(2026-12-07)</small></h3>
+      <ul>
+        <li><strong>2-모드 로컬 음성 엔진</strong>: Apple 온디바이스(<code>0 MB</code>) + <code>Idiolect-ASR 0.6B</code>(8-bit MLX) 최초 공개</li>
+        <li><strong>외부 크레이트 0개 Rust 코어</strong>: <code>&lt;1ms</code> 문장 정제, Top-5 음운 어휘 라우터, PBFDAF 스피커 에코 제거(AEC), 순수 CoreAudio HAL 블루투스 A2DP 보호</li>
+        <li><strong>Dynamic Notch HUD &amp; 온보딩 5문장 보이스 캘리브레이션</strong> 최초 적용</li>
+      </ul>
+    </article>
+  </div>
+
+  <footer>
+    Idiolect (개인어) 공식 기술 문서 · <a href="https://github.com/CREE1116/idiolect" target="_blank" rel="noreferrer">GitHub</a> · <a href="https://huggingface.co/lCREEl/idiolect-asr-0.6b-global-v0.8-8bit" target="_blank" rel="noreferrer">Hugging Face (v0.8)</a>
+  </footer>
+</body>
+</html>

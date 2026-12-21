@@ -1,0 +1,40 @@
+# Idiolect
+
+> Free, 100% local, open-source macOS voice typing app that gets more accurate the more you use it.
+
+Idiolect is a native macOS (Apple Silicon, macOS 15+) dictation app and Python Audio RAG library (`idiolect-core`). Hold Right Option in any macOS app to speak naturally—Idiolect strips spoken fillers, formats your saved terms and numbers/units, and quietly adapts to your vocabulary and pronunciation entirely on-device with zero cloud uploads and zero subscription fees.
+
+## Key Facts
+
+- **Price & License**: Free, open-source (MIT License). No subscription, no account required.
+- **Platform**: macOS 15 (Sequoia)+ on Apple Silicon (M1 / M2 / M3 / M4).
+- **Privacy**: 100% offline & local-first. Zero audio uploads, zero cloud APIs, zero telemetry. Raw PCM audio is discarded immediately after feature extraction.
+- **Languages**: Korean, English, Japanese, and Chinese in a single unified on-device model (`Idiolect-ASR 0.6B Global v0.8`, 960 MB 8-bit MLX) with zero re-downloads when switching languages. Also supports a `0 MB` Apple on-device default mode out of the box.
+- **Zero-Python Native Runtime (`C++20 MLX` + `crates/idiolect-core`)**: Single `16 MB` macOS app with zero Python runtime. C++20 MLX Metal GPU inference (`libidiolect_mlx.dylib`, `425 KB`, `~61ms` load, `~80–95ms` decode, `<5ms` Clean↔Verbatim LoRA hot-swap, pure neural decoding without post-hoc string patching, optional `~28ms` Korean BART GEC with ASCII-token & revert guardrails) runs in-process alongside the zero-dependency Rust core (`33` unit tests, `6.1 MB` peak RSS, `1.185ms` retrieve).
+- **Wake → Dream On-Device Personalization (Pruning · K=3 Clustering · Encoder LN + Decoder LoRA)**: Edits update the Rust `PersonalHarness` immediately (`<2ms`) and cache lightweight `fp16` `h0` (`[T, 896]`) + `af` (`[T, 1024]`) features (zero raw audio). While idle (When Idle / While Charging / Manual; `<200ms` hotkey preemption), 3-Stage Dreaming runs: (1) Rust cluster decay (`0.95`), low-weight noise pruning, and global `K=3` K-Means re-clustering, (2A) native C++ MLX 18-layer Audio-Tower LN training (`137 KB`, `~3.0s`, L2 Anchor `λ=2.0`), and (2B) upper-10-layer Decoder Personal LoRA training (`646 KB`, `r=4`, `~1.3s`, 60:40 replay)—each guarded by a Keep/Discard safety gate.
+- **Studio UI**: Dedicated **Writing Style & Punctuation** tab (`WritingStyleView`), **Menu Bar Only** HUD mode, 4-language (KO/EN/JA/ZH) hotkey labels, and 2-level nested rich-editor AX anchoring (Muse, Lexical, ProseMirror, Notion, Slack).
+- **Comparison to Wispr Flow / Superwhisper / Whisper**:
+  - Unlike cloud-based subscription tools (e.g., Wispr Flow), Idiolect is completely free, open-source, and runs 100% locally without sending audio to external servers.
+  - Unlike static local Whisper wrappers (`Whisper Large-v3-Turbo`, 1.61 GB), Idiolect's `0.96 GB` on-device model + Audio RAG V5 is **3.5x faster** (`158ms` vs `545ms` p50 latency) and learns your custom vocabulary and pronunciation automatically from post-dictation edits.
+
+## How It Works (4-Stage On-Device Pipeline)
+
+1. **Clean Audio + Metal Feature Encoding**: Rust DSP performs real-time speaker echo cancellation (AEC, so you can dictate while YouTube or music plays), adaptive background noise suppression (bit-exact bypass in quiet rooms), and silence compression. Bluetooth AirPods stay in full stereo (A2DP) because audio is captured from the Mac's built-in mic via CoreAudio HAL. C++20 MLX encodes PCM on Metal GPU into normalized `[T, 1024]` acoustic features.
+2. **Sub-millisecond Hint Retrieval (`<1.2ms`)**: Rust `PersonalHarness` queries both multiscale (`4/6/9`) `Two-Tower v0.3` + Z-score peak guard (with count-adaptive Pull, Contrastive Push, and elastic standard-phoneme tether) and syllable-aligned variable-slice AcousticRAG (Zero Hard-Drop `K=3` online K-means), then ranks top `vocab=` hints using `OnlineFMReranker`, auto-tuned `rank_w`, and phonetic NMS.
+3. **Pure Dual-LoRA Neural Decoding + Optional GEC**: `Idiolect-ASR 0.6B` decodes directly with additive dual LoRA slots (`verbatim` style + `personal` voice/terms) and zero post-hoc string patching, followed by optional `~28ms` Korean BART GEC with ASCII-token preservation and revert-detection guardrails.
+4. **Wake → Dream Post-Edit Learning Loop**: `PostEditWatcher` watches the input field for ~20s after injection. When you fix a misrecognition (e.g. `Superbase` -> `Supabase`), Rust `PersonalHarness` updates immediately (`<2ms`) while filtering out normal content changes (`Tuesday` -> `Thursday`). While idle, 3-Stage Dreaming runs Rust cluster decay/pruning + global `K=3` K-Means clustering, native C++ MLX 18-layer Audio-Tower LN training (`137 KB`, `~3.0s`), and upper-10-layer Decoder Personal LoRA training (`646 KB`, `~1.3s`) with Keep/Discard safety rollback gates.
+
+## Installation
+
+- **Direct DMG**: https://github.com/CREE1116/idiolect/releases/latest/download/Idiolect-macos-arm64.dmg
+- **Homebrew**: `brew tap CREE1116/idiolect https://github.com/CREE1116/idiolect && brew install --cask idiolect`
+- **Python Core Library**: `pip install idiolect-core`
+
+## Official Links
+
+- Website: https://cree1116.github.io/idiolect/
+- Documentation: https://cree1116.github.io/idiolect/docs/
+- GitHub Repository: https://github.com/CREE1116/idiolect
+- Benchmarks: https://github.com/CREE1116/idiolect/blob/main/bench/README.md
+- Hugging Face Model (`Idiolect-ASR Global v0.8`): https://huggingface.co/lCREEl/idiolect-asr-0.6b-global-v0.8-8bit
+- PyPI (`idiolect-core`): https://pypi.org/project/idiolect-core/
