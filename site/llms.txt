@@ -26,15 +26,15 @@ Idiolect is a native macOS (Apple Silicon, macOS 15+) dictation app and Python A
 
 ## Installation
 
-- **Direct DMG**: https://github.com/CREE1116/idiolect/releases/latest/download/Idiolect-macos-arm64.dmg
-- **Homebrew**: `brew tap CREE1116/idiolect https://github.com/CREE1116/idiolect && brew install --cask idiolect`
+- **Direct DMG**: https://github.com/dogebi/idiolect/releases/latest/download/Idiolect-macos-arm64.dmg
+- **Homebrew**: `brew tap CREE1116/idiolect https://github.com/dogebi/idiolect && brew install --cask idiolect`
 - **Python Core Library**: `pip install idiolect-core`
 
 ## Official Links
 
 - Website: https://cree1116.github.io/idiolect/
 - Documentation: https://cree1116.github.io/idiolect/docs/
-- GitHub Repository: https://github.com/CREE1116/idiolect
-- Benchmarks: https://github.com/CREE1116/idiolect/blob/main/bench/README.md
+- GitHub Repository: https://github.com/dogebi/idiolect
+- Benchmarks: https://github.com/dogebi/idiolect/blob/main/bench/README.md
 - Hugging Face Model (`Idiolect-ASR Global v0.8`): https://huggingface.co/lCREEl/idiolect-asr-0.6b-global-v0.8-8bit
 - PyPI (`idiolect-core`): https://pypi.org/project/idiolect-core/
