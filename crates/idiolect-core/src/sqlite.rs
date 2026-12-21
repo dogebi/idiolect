@@ -24,49 +24,326 @@ fn sqlite_transient() -> Option<unsafe extern "C" fn(*mut c_void)> {
     Some(unsafe { std::mem::transmute::<isize, unsafe extern "C" fn(*mut c_void)>(-1) })
 }
 
-#[link(name = "sqlite3")]
-extern "C" {
-    fn sqlite3_open_v2(
+// macOS/Linux: link against the system libsqlite3 (unchanged from upstream).
+// Windows: resolve the same symbols at runtime from `sqlite3.dll` (if shipped next
+// to the app) or the inbox `winsqlite3.dll` (Windows 10/11), keeping the crate
+// dependency-free and avoiding the need for a sqlite3 import library at link time.
+#[cfg(not(windows))]
+mod sys {
+    use std::os::raw::{c_char, c_int, c_void};
+
+    use super::{sqlite3, sqlite3_stmt};
+
+    #[link(name = "sqlite3")]
+    extern "C" {
+        pub fn sqlite3_open_v2(
+            filename: *const c_char,
+            ppDb: *mut *mut sqlite3,
+            flags: c_int,
+            zVfs: *const c_char,
+        ) -> c_int;
+        pub fn sqlite3_close(db: *mut sqlite3) -> c_int;
+        pub fn sqlite3_errmsg(db: *mut sqlite3) -> *const c_char;
+        pub fn sqlite3_exec(
+            db: *mut sqlite3,
+            sql: *const c_char,
+            callback: *const c_void,
+            arg: *mut c_void,
+            errmsg: *mut *mut c_char,
+        ) -> c_int;
+        pub fn sqlite3_free(ptr: *mut c_void);
+        pub fn sqlite3_prepare_v2(
+            db: *mut sqlite3,
+            zSql: *const c_char,
+            nByte: c_int,
+            ppStmt: *mut *mut sqlite3_stmt,
+            pzTail: *mut *const c_char,
+        ) -> c_int;
+        pub fn sqlite3_step(stmt: *mut sqlite3_stmt) -> c_int;
+        pub fn sqlite3_finalize(stmt: *mut sqlite3_stmt) -> c_int;
+        pub fn sqlite3_bind_text(
+            stmt: *mut sqlite3_stmt,
+            idx: c_int,
+            val: *const c_char,
+            len: c_int,
+            destructor: Option<unsafe extern "C" fn(*mut c_void)>,
+        ) -> c_int;
+        pub fn sqlite3_bind_int64(stmt: *mut sqlite3_stmt, idx: c_int, val: i64) -> c_int;
+        pub fn sqlite3_bind_double(stmt: *mut sqlite3_stmt, idx: c_int, val: f64) -> c_int;
+        pub fn sqlite3_bind_null(stmt: *mut sqlite3_stmt, idx: c_int) -> c_int;
+        pub fn sqlite3_column_type(stmt: *mut sqlite3_stmt, iCol: c_int) -> c_int;
+        pub fn sqlite3_column_int64(stmt: *mut sqlite3_stmt, iCol: c_int) -> i64;
+        pub fn sqlite3_column_double(stmt: *mut sqlite3_stmt, iCol: c_int) -> f64;
+        pub fn sqlite3_column_text(stmt: *mut sqlite3_stmt, iCol: c_int) -> *const c_char;
+        pub fn sqlite3_last_insert_rowid(db: *mut sqlite3) -> i64;
+    }
+
+    pub fn ensure_available() -> Result<(), String> {
+        Ok(())
+    }
+}
+
+#[cfg(windows)]
+mod sys {
+    use std::ffi::{CString, OsStr};
+    use std::os::raw::{c_char, c_int, c_void};
+    use std::os::windows::ffi::OsStrExt;
+    use std::sync::OnceLock;
+
+    use super::{sqlite3, sqlite3_stmt};
+
+    #[link(name = "kernel32")]
+    extern "system" {
+        fn LoadLibraryW(lpLibFileName: *const u16) -> *mut c_void;
+        fn LoadLibraryExW(
+            lpLibFileName: *const u16,
+            hFile: *mut c_void,
+            dwFlags: u32,
+        ) -> *mut c_void;
+        fn GetProcAddress(hModule: *mut c_void, lpProcName: *const c_char) -> *mut c_void;
+    }
+
+    const LOAD_LIBRARY_SEARCH_SYSTEM32: u32 = 0x0000_0800;
+
+    type OpenV2Fn =
+        unsafe extern "C" fn(*const c_char, *mut *mut sqlite3, c_int, *const c_char) -> c_int;
+    type CloseFn = unsafe extern "C" fn(*mut sqlite3) -> c_int;
+    type ErrMsgFn = unsafe extern "C" fn(*mut sqlite3) -> *const c_char;
+    type ExecFn = unsafe extern "C" fn(
+        *mut sqlite3,
+        *const c_char,
+        *const c_void,
+        *mut c_void,
+        *mut *mut c_char,
+    ) -> c_int;
+    type FreeFn = unsafe extern "C" fn(*mut c_void);
+    type PrepareV2Fn = unsafe extern "C" fn(
+        *mut sqlite3,
+        *const c_char,
+        c_int,
+        *mut *mut sqlite3_stmt,
+        *mut *const c_char,
+    ) -> c_int;
+    type StepFn = unsafe extern "C" fn(*mut sqlite3_stmt) -> c_int;
+    type FinalizeFn = unsafe extern "C" fn(*mut sqlite3_stmt) -> c_int;
+    type BindTextFn = unsafe extern "C" fn(
+        *mut sqlite3_stmt,
+        c_int,
+        *const c_char,
+        c_int,
+        Option<unsafe extern "C" fn(*mut c_void)>,
+    ) -> c_int;
+    type BindInt64Fn = unsafe extern "C" fn(*mut sqlite3_stmt, c_int, i64) -> c_int;
+    type BindDoubleFn = unsafe extern "C" fn(*mut sqlite3_stmt, c_int, f64) -> c_int;
+    type BindNullFn = unsafe extern "C" fn(*mut sqlite3_stmt, c_int) -> c_int;
+    type ColumnTypeFn = unsafe extern "C" fn(*mut sqlite3_stmt, c_int) -> c_int;
+    type ColumnInt64Fn = unsafe extern "C" fn(*mut sqlite3_stmt, c_int) -> i64;
+    type ColumnDoubleFn = unsafe extern "C" fn(*mut sqlite3_stmt, c_int) -> f64;
+    type ColumnTextFn = unsafe extern "C" fn(*mut sqlite3_stmt, c_int) -> *const c_char;
+    type LastInsertRowidFn = unsafe extern "C" fn(*mut sqlite3) -> i64;
+
+    struct Api {
+        open_v2: OpenV2Fn,
+        close: CloseFn,
+        errmsg: ErrMsgFn,
+        exec: ExecFn,
+        free: FreeFn,
+        prepare_v2: PrepareV2Fn,
+        step: StepFn,
+        finalize: FinalizeFn,
+        bind_text: BindTextFn,
+        bind_int64: BindInt64Fn,
+        bind_double: BindDoubleFn,
+        bind_null: BindNullFn,
+        column_type: ColumnTypeFn,
+        column_int64: ColumnInt64Fn,
+        column_double: ColumnDoubleFn,
+        column_text: ColumnTextFn,
+        last_insert_rowid: LastInsertRowidFn,
+    }
+
+    unsafe fn wide(name: &str) -> Vec<u16> {
+        OsStr::new(name).encode_wide().chain(Some(0)).collect()
+    }
+
+    /// Loads a DLL from System32 only, so an unrelated `sqlite3.dll` that merely
+    /// happens to sit on `PATH` can never be picked up by accident.
+    unsafe fn load_system_library(name: &str) -> *mut c_void {
+        let w = wide(name);
+        let lib = LoadLibraryExW(w.as_ptr(), std::ptr::null_mut(), LOAD_LIBRARY_SEARCH_SYSTEM32);
+        if !lib.is_null() {
+            return lib;
+        }
+        LoadLibraryW(w.as_ptr())
+    }
+
+    unsafe fn load_override_library(path: &str) -> *mut c_void {
+        let w = wide(path);
+        LoadLibraryW(w.as_ptr())
+    }
+
+    unsafe fn resolve<T: Copy>(lib: *mut c_void, name: &str) -> Result<T, String> {
+        let c_name = CString::new(name).map_err(|e| e.to_string())?;
+        let sym = GetProcAddress(lib, c_name.as_ptr());
+        if sym.is_null() {
+            return Err(format!("missing symbol {name}"));
+        }
+        Ok(std::mem::transmute_copy::<*mut c_void, T>(&sym))
+    }
+
+    impl Api {
+        unsafe fn from_library(lib: *mut c_void) -> Result<Self, String> {
+            Ok(Self {
+                open_v2: resolve(lib, "sqlite3_open_v2")?,
+                close: resolve(lib, "sqlite3_close")?,
+                errmsg: resolve(lib, "sqlite3_errmsg")?,
+                exec: resolve(lib, "sqlite3_exec")?,
+                free: resolve(lib, "sqlite3_free")?,
+                prepare_v2: resolve(lib, "sqlite3_prepare_v2")?,
+                step: resolve(lib, "sqlite3_step")?,
+                finalize: resolve(lib, "sqlite3_finalize")?,
+                bind_text: resolve(lib, "sqlite3_bind_text")?,
+                bind_int64: resolve(lib, "sqlite3_bind_int64")?,
+                bind_double: resolve(lib, "sqlite3_bind_double")?,
+                bind_null: resolve(lib, "sqlite3_bind_null")?,
+                column_type: resolve(lib, "sqlite3_column_type")?,
+                column_int64: resolve(lib, "sqlite3_column_int64")?,
+                column_double: resolve(lib, "sqlite3_column_double")?,
+                column_text: resolve(lib, "sqlite3_column_text")?,
+                last_insert_rowid: resolve(lib, "sqlite3_last_insert_rowid")?,
+            })
+        }
+    }
+
+    static API: OnceLock<Result<Api, String>> = OnceLock::new();
+
+    fn api_status() -> &'static Result<Api, String> {
+        API.get_or_init(|| unsafe {
+            // 1) Explicit override: `IDIOLECT_SQLITE_DLL=C:\path\to\sqlite3.dll`
+            if let Ok(path) = std::env::var("IDIOLECT_SQLITE_DLL") {
+                if !path.trim().is_empty() {
+                    let lib = load_override_library(&path);
+                    if lib.is_null() {
+                        return Err(format!("cannot load IDIOLECT_SQLITE_DLL={path}"));
+                    }
+                    return Api::from_library(lib).map_err(|e| format!("{path}: {e}"));
+                }
+            }
+            // 2) Inbox Windows SQLite (Windows 10 1709+ / Windows 11): winsqlite3.dll
+            let lib = load_system_library("winsqlite3.dll");
+            if lib.is_null() {
+                return Err("could not load winsqlite3.dll from System32".to_string());
+            }
+            Api::from_library(lib).map_err(|e| format!("winsqlite3.dll: {e}"))
+        })
+    }
+
+    pub fn ensure_available() -> Result<(), String> {
+        api_status()
+            .as_ref()
+            .map(|_| ())
+            .map_err(|e| format!("sqlite3 unavailable: {e}"))
+    }
+
+    fn api() -> &'static Api {
+        api_status()
+            .as_ref()
+            .unwrap_or_else(|e| panic!("sqlite3 unavailable: {e}"))
+    }
+
+    pub unsafe fn sqlite3_open_v2(
         filename: *const c_char,
         ppDb: *mut *mut sqlite3,
         flags: c_int,
         zVfs: *const c_char,
-    ) -> c_int;
-    fn sqlite3_close(db: *mut sqlite3) -> c_int;
-    fn sqlite3_errmsg(db: *mut sqlite3) -> *const c_char;
-    fn sqlite3_exec(
+    ) -> c_int {
+        (api().open_v2)(filename, ppDb, flags, zVfs)
+    }
+
+    pub unsafe fn sqlite3_close(db: *mut sqlite3) -> c_int {
+        (api().close)(db)
+    }
+
+    pub unsafe fn sqlite3_errmsg(db: *mut sqlite3) -> *const c_char {
+        (api().errmsg)(db)
+    }
+
+    pub unsafe fn sqlite3_exec(
         db: *mut sqlite3,
         sql: *const c_char,
         callback: *const c_void,
         arg: *mut c_void,
         errmsg: *mut *mut c_char,
-    ) -> c_int;
-    fn sqlite3_free(ptr: *mut c_void);
-    fn sqlite3_prepare_v2(
+    ) -> c_int {
+        (api().exec)(db, sql, callback, arg, errmsg)
+    }
+
+    pub unsafe fn sqlite3_free(ptr: *mut c_void) {
+        (api().free)(ptr)
+    }
+
+    pub unsafe fn sqlite3_prepare_v2(
         db: *mut sqlite3,
         zSql: *const c_char,
         nByte: c_int,
         ppStmt: *mut *mut sqlite3_stmt,
         pzTail: *mut *const c_char,
-    ) -> c_int;
-    fn sqlite3_step(stmt: *mut sqlite3_stmt) -> c_int;
-    fn sqlite3_finalize(stmt: *mut sqlite3_stmt) -> c_int;
-    fn sqlite3_bind_text(
+    ) -> c_int {
+        (api().prepare_v2)(db, zSql, nByte, ppStmt, pzTail)
+    }
+
+    pub unsafe fn sqlite3_step(stmt: *mut sqlite3_stmt) -> c_int {
+        (api().step)(stmt)
+    }
+
+    pub unsafe fn sqlite3_finalize(stmt: *mut sqlite3_stmt) -> c_int {
+        (api().finalize)(stmt)
+    }
+
+    pub unsafe fn sqlite3_bind_text(
         stmt: *mut sqlite3_stmt,
         idx: c_int,
         val: *const c_char,
         len: c_int,
         destructor: Option<unsafe extern "C" fn(*mut c_void)>,
-    ) -> c_int;
-    fn sqlite3_bind_int64(stmt: *mut sqlite3_stmt, idx: c_int, val: i64) -> c_int;
-    fn sqlite3_bind_double(stmt: *mut sqlite3_stmt, idx: c_int, val: f64) -> c_int;
-    fn sqlite3_bind_null(stmt: *mut sqlite3_stmt, idx: c_int) -> c_int;
-    fn sqlite3_column_type(stmt: *mut sqlite3_stmt, iCol: c_int) -> c_int;
-    fn sqlite3_column_int64(stmt: *mut sqlite3_stmt, iCol: c_int) -> i64;
-    fn sqlite3_column_double(stmt: *mut sqlite3_stmt, iCol: c_int) -> f64;
-    fn sqlite3_column_text(stmt: *mut sqlite3_stmt, iCol: c_int) -> *const c_char;
-    fn sqlite3_last_insert_rowid(db: *mut sqlite3) -> i64;
+    ) -> c_int {
+        (api().bind_text)(stmt, idx, val, len, destructor)
+    }
+
+    pub unsafe fn sqlite3_bind_int64(stmt: *mut sqlite3_stmt, idx: c_int, val: i64) -> c_int {
+        (api().bind_int64)(stmt, idx, val)
+    }
+
+    pub unsafe fn sqlite3_bind_double(stmt: *mut sqlite3_stmt, idx: c_int, val: f64) -> c_int {
+        (api().bind_double)(stmt, idx, val)
+    }
+
+    pub unsafe fn sqlite3_bind_null(stmt: *mut sqlite3_stmt, idx: c_int) -> c_int {
+        (api().bind_null)(stmt, idx)
+    }
+
+    pub unsafe fn sqlite3_column_type(stmt: *mut sqlite3_stmt, iCol: c_int) -> c_int {
+        (api().column_type)(stmt, iCol)
+    }
+
+    pub unsafe fn sqlite3_column_int64(stmt: *mut sqlite3_stmt, iCol: c_int) -> i64 {
+        (api().column_int64)(stmt, iCol)
+    }
+
+    pub unsafe fn sqlite3_column_double(stmt: *mut sqlite3_stmt, iCol: c_int) -> f64 {
+        (api().column_double)(stmt, iCol)
+    }
+
+    pub unsafe fn sqlite3_column_text(stmt: *mut sqlite3_stmt, iCol: c_int) -> *const c_char {
+        (api().column_text)(stmt, iCol)
+    }
+
+    pub unsafe fn sqlite3_last_insert_rowid(db: *mut sqlite3) -> i64 {
+        (api().last_insert_rowid)(db)
+    }
 }
+
+use sys::*;
 
 const SQLITE_NULL: c_int = 5;
 
@@ -86,6 +363,7 @@ unsafe impl Send for SqliteDb {}
 
 impl SqliteDb {
     pub fn open(path: &str) -> Result<Self, String> {
+        sys::ensure_available()?;
         let c_path = CString::new(path).map_err(|e| e.to_string())?;
         let mut db: *mut sqlite3 = ptr::null_mut();
         let rc = unsafe {
