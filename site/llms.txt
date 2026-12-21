@@ -27,7 +27,7 @@ Idiolect is a native macOS (Apple Silicon, macOS 15+) dictation app and Python A
 ## Installation
 
 - **Direct DMG**: https://github.com/dogebi/idiolect/releases/latest/download/Idiolect-macos-arm64.dmg
-- **Homebrew**: `brew tap CREE1116/idiolect https://github.com/dogebi/idiolect && brew install --cask idiolect`
+- **Homebrew**: `brew tap dogebi/idiolect https://github.com/dogebi/idiolect && brew install --cask idiolect`
 - **Python Core Library**: `pip install idiolect-core`
 
 ## Official Links
